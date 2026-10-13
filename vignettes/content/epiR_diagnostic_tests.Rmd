@@ -1,21 +1,4 @@
 ---
-title: "Diagnostic Test Interpretation Using epiR"
-author: "Mark Stevenson and Evan Sergeant"
-date: "`r Sys.Date()`"
-bibliography: epiR_diagnostic_tests.bib
-link-citations: yes
-output:
-  html_document:
-    fig_caption: true
-    css: styles.css
-    toc: false
-vignette: >
-  %\VignetteEngine{knitr::rmarkdown}
-  %\VignetteIndexEntry{Diagnostic test interpretation}
-  %\VignetteEncoding{UTF-8}
-  
-
----
 ```{r, echo = FALSE, message = FALSE}
 
 # Use tinytex (instead of MiKTex) to generate PDFs. See -Tools -Global options -Sweave. Use tinytex.
@@ -24,7 +7,32 @@ vignette: >
 library(dplyr); library(flextable); library(knitr); library(officer); library(tidyr); library(bookdown)
 knitr::opts_chunk$set(collapse = T, comment = "#>")
 options(tibble.print_min = 4L, tibble.print_max = 4L)
+flextable::set_flextable_defaults(fonts_ignore = TRUE)
+
+# Settings to get warning messages to wrap:
+knitr::opts_chunk$set(comment = "#>")
+
+wrap_hook <- function(type, width = 80) {
+  old <- knitr::knit_hooks$get(type)
+  function(x, options) {
+    pre <- options$comment
+    x <- unlist(strsplit(x, "\n"))
+    # Strip the comment prefix:
+    x <- sub(paste0("^", pre, " ?"), "", x)          
+    x <- strwrap(paste(x, collapse = " "), width = width - nchar(pre) - 1)
+    # Re-add prefix to each line:
+    x <- paste0(paste(pre, x, collapse = "\n"), "\n") 
+    old(x, options)
+  }
+}
+
+knitr::knit_hooks$set(
+  warning = wrap_hook("warning"),
+  message = wrap_hook("message"),
+  error   = wrap_hook("error")
+)
 ```
+
 A test is defined as any process or device designed to detect (or quantify) a sign, substance, tissue change, or body response in a patient. Tests include:
 
 * Routine physical examinations. 
@@ -117,7 +125,11 @@ A new diagnostic test was trialed on 1586 patients. Of 744 patients that were di
 ```{r, message = FALSE}
 library(epiR)
 
-# If there are 744 disease positive individuals and 670 of them are test positive that means 744 - 670 = 74 are test negative. Similarly, if there are 842 disease negative individuals and 640 of them are test negative then 842 - 640 = 202 are test positive. Enter the subject counts for the 2 by 2 table directly into R as a vector. 
+# If there are 744 disease positive individuals and 670 of them are test 
+# positive that means 744 - 670 = 74 are test negative. Similarly, if there 
+# are 842 disease negative individuals and 640 of them are test negative then 
+# 842 - 640 = 202 are test positive. Enter the subject counts for the 2 by 2 
+# table directly into R as a vector. 
 
 dat.v01 <- c(670,202,74,640)
 rval.tes01 <- epi.tests(dat.v01, method = "exact", digits = 2, conf.level = 0.95)
@@ -217,15 +229,19 @@ tmp <- epi.conf(dat = as.matrix(dat.df[,3:4]), ctype = "prevalence",
    method = "exact", N = 1000, design = 1, conf.level = 0.95)
 dat.df <- cbind(dat.df, tmp); dat.df
 
-# The diagnostic sensitivity and specificity of the IFAT is 0.784 (95% CI 0.716 to 0.842) and 0.951 (95% CI 0.930 to 0.967), respectively.
+# The diagnostic sensitivity and specificity of the IFAT is 0.784 (95% CI 0.716 
+# to 0.842) and 0.951 (95% CI 0.930 to 0.967), respectively.
 
-# The diagnostic sensitivity and specificity of the PCR is 0.926 (95% CI 0.877 to 0.960) and 0.979 (95% CI 0.964 to 0.989), respectively. 
+# The diagnostic sensitivity and specificity of the PCR is 0.926 (95% CI 0.877 
+# to 0.960) and 0.979 (95% CI 0.964 to 0.989), respectively. 
 ```
 
 It is known that the two tests are dependent, with positive and negative covariances of 0.036 and -0.001, respectively. What is the expected sensitivity and specificity if the two test results are interpreted in parallel? 
 
 ```{r, message = FALSE}
-# Create a matrix listing the point estimate, lower 95% confidence limit and upper 95% confidence limit (as columns) for the diagnostic sensitivity of each test (as rows):
+# Create a matrix listing the point estimate, lower 95% confidence limit and 
+# upper 95% confidence limit (as columns) for the diagnostic sensitivity of 
+# each test (as rows):
 
 se <- matrix(c(0.784,0.716,0.842,0.926,0.877,0.960), ncol = 3, 
    byrow = TRUE); se
@@ -251,13 +267,15 @@ Assume that from a very large herd of dairy cows, 200 animals are randomly sampl
 
 ```{r, message = FALSE}
 dat.m01 <- as.matrix(cbind(26,200))
-epi.conf(dat.m01, ctype = "prevalence", method = "wilson", N = 1000, design = 1, conf.level = 0.95)
+epi.conf(dat.m01, ctype = "prevalence", method = "wilson", N = 1000, 
+   design = 1, conf.level = 0.95)
 ```
 
 The apparent prevalence of MAP infection in this herd is 13 (95% CI 9 to 18) cases per 100 cows at risk. What is the true prevalence of MAP infection in this herd? Assume the sensitivity and specificity of the MAP ELISA is 0.30 and 0.96, respectively.
 
 ```{r, message = FALSE}
-epi.prev(pos = 26, tested = 200, se = 0.30, sp = 0.96, method = "wilson", units = 1, conf.level = 0.95)
+epi.prev(pos = 26, tested = 200, se = 0.30, sp = 0.96, method = "wilson", 
+   units = 1, conf.level = 0.95)
 ```
 
 The estimated true prevalence of MAP infection in this herd is 35 (95% CI 19 to 55) cases per 100 animals at risk --- substantially higher than the apparent prevalence estimatefsu. Importantly, the analyses show that of the 26 MAP ELISA test positive cows 5 (95% CI 1 to 10) were expected to be false positives and of the 174 MAP ELISA negative cows 48 (95% CI 37 to 61) were expected to be false negatives.
@@ -270,8 +288,9 @@ A new PCR for *C. bovis* has been developed and you have been asked to use the n
 
 One hundred and twenty five animals are tested using the new PCR and 50 return a positive test result. Assuming the diagnostic sensitivity of the test is 0.50 and the diagnostic specificity is 0.95, what is the apparent prevalence and true prevalence of *C. bovis* in this herd?
 
-```{r, message = FALSE}
-epi.prev(pos = 50, tested = 125, se = 0.50, sp = 0.95, method = "wilson", units = 1, conf.level = 0.95)
+```{r, warning = FALSE}
+epi.prev(pos = 50, tested = 125, se = 0.50, sp = 0.95, method = "wilson", 
+   units = 1, conf.level = 0.95)
 ```
 
 The apparent prevalence of *C. bovis* in this herd is 40 (95% CI 32 to 49) cases per 100 cows at risk. The true prevalence of *C. bovis* is 78 (95% CI 60 to 97) cases per 100 animals at risk. The true prevalence is greater than the apparent prevalence because the diagnostic sensitivity of the test is relatively low.
@@ -279,10 +298,21 @@ The apparent prevalence of *C. bovis* in this herd is 40 (95% CI 32 to 49) cases
 Now consider a different herd. A total of 125 animals are tested using the new PCR and this time only 5 animals return a positive test result. What is the apparent prevalence and true prevalence of *C. bovis* in this herd?
 
 ```{r, message = FALSE}
-epi.prev(pos = 5, tested = 125, se = 0.50, sp = 0.95, method = "wilson", units = 1, conf.level = 0.95)
+
+epi.prev(pos = 10, tested = 125, se = 0.95, sp = 0.80, 
+   method = "wilson", tp.method = "rogan.gladen", bayes.variant = NULL, 
+   units = 100, conf.level = 0.95)
 ```
 
-The true prevalence of *C. bovis* cannot be calculated using the Rogan Gladen formula [@rogan_gladen:1978] because the apparent prevalence (0.04) is less than than (1 - diagnostic test specificity). The `epi.prev` function issues a warning to alert you to this fact. How to address this problem? True prevalence will need to be estimated using a Bayesian approach. See @messam_et_al:2008 for a concise introduction to analytical methods.
+The true prevalence of *C. bovis* cannot be calculated using the Rogan Gladen formula [@rogan_gladen:1978] because the apparent prevalence (0.04) is less than than (1 - diagnostic test specificity). The `epi.prev` function issues a warning to alert you to this fact. Use `tp.method = "simplified.bayes"` to estimate true prevalence using a simplied Bayesian approach [@kopacka_fuchs:2026]:
+
+```{r, message = FALSE}
+
+epi.prev(pos = 6, tested = 125, se = 0.95, sp = 0.95, 
+   method = "wilson", tp.method = "simplified.bayes", 
+   bayes.variant = "mode.hpd", units = 100, conf.level = 0.95)$tp
+```   
+The true prevalence of *C. bovis* is estimated to be 0 (95% CI 0 to 5.5) cases per 100 cows at risk. This estimate can be improved using a full Bayesian approach. See @messam_et_al:2008 for a concise introduction to analytical methods.
 
 ## Estimate the number of false positive and false negative test results
 
@@ -313,7 +343,9 @@ Assuming a design prevalence of 0.001, if 290 cattle are tested using a test wit
 Test cattle in herds that are exporting to country B to confirm the absence of LSD. In the code that follows we assume there are 2500 cattle per herd and the within-herd LSD prevalence is in the order of 0.01: If LSD is present in a herd the within-herd prevalence should be reasonably high.
 
 ```{r, message = FALSE}
-epi.ssdetect(N = 2500, pstar = 0.01, se = 0.96, sp = 0.92, interpretation = "series", covar = c(0,0), nfractional = FALSE, se.psu = 0.95, ss.se = 0.95)
+epi.ssdetect(N = 2500, pstar = 0.01, se = 0.96, sp = 0.92, 
+   interpretation = "series", covar = c(0,0), nfractional = FALSE, 
+   se.psu = 0.95, ss.se = 0.95)
 ```
 From a herd of 2500 cattle, 298 need to be sampled and tested to be 95% certain that, if all tests are negative, LSD is not present.
 
@@ -330,7 +362,9 @@ As well as carrying out an additional round of testing on this cow the herd mana
 Assuming the diagnostic sensitivity and specificity of the Johne's serum IDEXX ELISA is 0.514 and 0.993, respectively, what is the probability that you will detect Johne's disease in this herd if (say) 120 animals are tested, the design prevalence is 0.05 and you use *k* = 1 reactor to declare the herd positive?
 
 ```{r, message = FALSE}
-rsu.sssep.rsfreecalc(N = 584, pstar = 0.05, mse.p = 0.95, msp.p = 0.95, se.u = 0.514, sp.u = 0.993, method = "hypergeometric", max.ss = 32000)$summary
+rsu.sssep.rsfreecalc(N = 584, pstar = 0.05, mse.p = 0.95, msp.p = 0.95, 
+   se.u = 0.514, sp.u = 0.993, method = "hypergeometric", 
+   max.ss = 32000)$summary
 ```
 
 If a random sample of 306 cows is taken from a herd of 584 and $\geq$ 5 reactors are found the probability that the herd is Johne's disease positive at a prevalence of 5% is 0.0496.
@@ -398,7 +432,8 @@ You decide to test the dog for heartworm (*Dirofilaria immitis*) using a commerc
 
 ```{r, message = FALSE}
 epi.nomogram(pretest.ppos = 0.35, se = 0.9750, sp = 0.9400,
-   tconf.int = 0.95, method = "exact", verbose = TRUE, cred.int = 0.95, nsim = 999)$postest.ppos
+   tconf.int = 0.95, method = "exact", verbose = TRUE, 
+   cred.int = 0.95, nsim = 999)$postest.ppos
 ```
 Given the positive test result the probability that this dog is heartworm positive is 90%.
 
@@ -406,7 +441,8 @@ Now assume the dog has always been in southern Australia where the prevalence of
 
 ```{r, message = FALSE}
 epi.nomogram(pretest.ppos = 0.001, se = 0.9750, sp = 0.9400,
-   tconf.int = 0.95, method = "exact", verbose = TRUE, cred.int = 0.95, nsim = 999)$postest.ppos
+   tconf.int = 0.95, method = "exact", verbose = TRUE, 
+   cred.int = 0.95, nsim = 999)$postest.ppos
 ```
 
 Given the positive test result the probability that this dog is heartworm positive is only 2%. For this scenario you'd be wise to carry out additional testing before starting treatment.
@@ -423,7 +459,3 @@ epi.nomogram(pretest.ppos = 0.001, se = c(0.9750,0.9426,0.9918),
 If the pre-test probability of being outcome positive is 0.001 and the test is positive, the post-test probability of being outcome positive is 0.02 (95% CrI 0.0059 to 0.05). Again, for this scenario you'd be wise to carry out additional testing before starting treatment.
 
 ## References
-
----
-nocite: '@*'
----

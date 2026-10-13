@@ -1,21 +1,4 @@
 ---
-title: "Measures of Assocation using epiR"
-author: "Mark Stevenson and Evan Sergeant"
-date: "`r Sys.Date()`"
-bibliography: epiR_measures_of_assoc.bib
-link-citations: yes
-output:
-  html_document:
-    fig_caption: true
-    css: styles.css
-    toc: false
-vignette: >
-  %\VignetteEngine{knitr::rmarkdown}
-  %\VignetteIndexEntry{Measures of association}
-  %\VignetteEncoding{UTF-8}
-  
-  
----
 ```{r, echo = FALSE, message = FALSE}
 
 # Use tinytex (instead of MiKTex) to generate PDFs. See -Tools -Global options -Sweave. Use tinytex.
@@ -24,6 +7,7 @@ vignette: >
 library(dplyr); library(flextable); library(knitr); library(officer);  library(tidyr)
 knitr::opts_chunk$set(collapse = T, comment = "#>")
 options(tibble.print_min = 4L, tibble.print_max = 4L)
+flextable::set_flextable_defaults(fonts_ignore = TRUE)
 ```
 A common task in epidemiology is to quantify the strength of association between exposures ('risk factors') and disease outcomes. In this context the term 'exposure' is taken to mean a variable whose association with the outcome is to be estimated. 
 
@@ -123,7 +107,7 @@ ft
 
 In Figure 1 we present the outcome incidence risk in the exposed, unexposed and exposed plus unexposed groups as a bar chart. The outcome incidence risk ratio equals the outcome incidence risk in the exposed divided by the outcome incidence risk in the unexposed:
 
-```{r massoc01, echo = FALSE, out.width = "70%", fig.cap = "\\label{fig:massoc01}Figure 1: The incidence risk ratio.", out.width = "80%", fig.align = "center"}
+```{r massoc01, echo = FALSE, out.width = "70%", fig.cap = "The incidence risk ratio.", out.width = "80%", fig.align = "center"}
 knitr::include_graphics("figures/risk_ratio.png")
 ```
 
@@ -253,7 +237,7 @@ Note that the numeric estimate of the odds ratio for a case-control study is exa
 
 The attributable risk is defined as the increase or decrease in the incidence risk of the outcome in the exposed that is attributable to exposure (Figure 2). The attributable risk (unlike the incidence risk ratio) provides a measure of the absolute frequency of the outcome that is associated with exposure.
 
-```{r massoc02, echo = FALSE, out.width = "70%", fig.cap = "\\label{fig:massoc02}Figure 2: The attributable risk in the exposed.", out.width = "80%", fig.align = "center"}
+```{r massoc02, echo = FALSE, out.width = "70%", fig.cap = "The attributable risk in the exposed.", out.width = "80%", fig.align = "center"}
 knitr::include_graphics("figures/attributable_risk.png")
 ```
 
@@ -265,7 +249,7 @@ When dealing with an outcome that is 'desirable' (e.g., treatment success) we ca
 
 The attributable fraction in the exposed is the proportion of outcome-positive subjects in the exposed group that is due to exposure (Figure 3).
 
-```{r massoc03, echo = FALSE, out.width = "70%", fig.cap = "\\label{fig:massoc03}Figure 3: The attributable fraction in the exposed.", out.width = "80%", fig.align = "center"}
+```{r massoc03, echo = FALSE, out.width = "70%", fig.cap = "The attributable fraction in the exposed.", out.width = "80%", fig.align = "center"}
 knitr::include_graphics("figures/attributable_fraction.png")
 ```
 
@@ -275,7 +259,7 @@ knitr::include_graphics("figures/attributable_fraction.png")
 
 The population attributable risk is the increase or decrease in incidence risk of the outcome in the study population that is attributable to exposure (Figure 4).
 
-```{r massoc04, echo = FALSE, out.width = "70%", fig.cap = "\\label{fig:massoc04}Figure 4: The attributable risk in the population.", out.width = "80%", fig.align = "center"}
+```{r massoc04, echo = FALSE, out.width = "70%", fig.cap = "The attributable risk in the population.", out.width = "80%", fig.align = "center"}
 knitr::include_graphics("figures/population_attributable_risk.png")
 ```
 
@@ -283,7 +267,7 @@ knitr::include_graphics("figures/population_attributable_risk.png")
 
 The population attributable fraction (also known as the aetiologic fraction) is the proportion of outcome-positive subjects in the study population that is due to the exposure (Figure 5).
 
-```{r massoc05, echo = FALSE, out.width = "70%", fig.cap = "\\label{fig:massoc05}Figure 5: The attributable fraction in the population.", out.width = "80%", fig.align = "center"}
+```{r massoc05, echo = FALSE, out.width = "70%", fig.cap = "The attributable fraction in the population.", out.width = "80%", fig.align = "center"}
 knitr::include_graphics("figures/population_attributable_fraction.png")
 ```
 
@@ -464,7 +448,7 @@ gdat.df04
 
 Plot the point estimate of the odds ratio for each candidate risk factor and its 95% confidence interval. Annotate the plot with the reference category for each risk factor. A log 2 scale is used for the horizontal axis of the plot.
 
-```{r massoc06, warning = FALSE, echo = TRUE, fig.cap = "\\label{fig:massoc06}Figure 6: Risk factors for low birth weight babies. Error bar plot showing the point estimate of the odds ratio and its 95% confidence interval for maternal age, smoking and race.", out.width = "80%", fig.align = "center"}
+```{r massoc06, warning = FALSE, echo = TRUE, fig.cap = "Risk factors for low birth weight babies. Error bar plot showing the point estimate of the odds ratio and its 95% confidence interval for maternal age, smoking and race.", out.width = "80%", fig.align = "center"}
 library(ggplot2); library(scales)
 
 xbrk <- 2^seq(from = -2, to = 2, by = 1)
@@ -546,7 +530,7 @@ dat.epi06
 
 Plot the individual strata odds ratios and the Mantel-Haenszel summary odds ratio as an error bar plot to better understand how the Mantel-Haenszel adjusted odds ratio relates to the individual strata odds ratios:
 
-```{r massoc07, warning = FALSE, echo = TRUE, fig.cap = "\\label{fig:massoc07}Figure 7: Risk factors for low birth weight babies. Error bar plot showing the odds of having a low birth weight baby for smokers of maternal race categories 1, 2 and 3 and the Mantel-Haenszel odds of having a low birth weight baby for smokers, adjusted for maternal race.", out.width = "80%", fig.align = "center"}
+```{r massoc07, warning = FALSE, echo = TRUE, fig.cap = "Risk factors for low birth weight babies. Error bar plot showing the odds of having a low birth weight baby for smokers of maternal race categories 1, 2 and 3 and the Mantel-Haenszel odds of having a low birth weight baby for smokers, adjusted for maternal race.", out.width = "80%", fig.align = "center"}
 xbrk <- seq(from = -5, to = 5, by = 1)
 xlab <- 2^xbrk
 
@@ -576,7 +560,3 @@ ggplot(data = gdat.df06, aes(x = log2(or.est), y = ybrk)) +
 ```
 
 ## References
-
----
-nocite: '@*'
----

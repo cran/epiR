@@ -91,14 +91,14 @@ x <- c(107,104,43,346)
 epi.iref(x = x, se.rs = 0.850, sp.rs = 0.900, method = "staquet", 
    ci.method = "wilson", conf.level = 0.95, warn = TRUE)
 
-## Without correction (i.e., assuming the reference test) has perfect
-## diagnostic sensitivity and specificity the sensitivity and specificity of 
+## Without correction (i.e., assuming the reference test has perfect
+## diagnostic sensitivity and specificity) the sensitivity and specificity of 
 ## the index test is 0.71 (95\% CI 0.63 to 0.78) and 0.77 (95\% CI 0.73 to 
 ## 0.81), respectively.
 
 ## With correction (i.e., accounting for imperfect performance of the reference 
-## test the sensitivity and specificity of the index test is 0.95 (95\% CI 0.91 
-## to 0.98) and 0.80 (95\% CI 0.76 to 0.83), respectively. 
+## test) the sensitivity and specificity of the index test is 0.95 (95\% CI 
+## 0.91 to 0.98) and 0.80 (95\% CI 0.76 to 0.83), respectively. 
 }
 
 \keyword{univar}

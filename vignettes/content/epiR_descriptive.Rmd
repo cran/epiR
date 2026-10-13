@@ -1,20 +1,4 @@
 ---
-title: "Descriptive Epidemiology using epiR"
-author: "Mark Stevenson and Evan Sergeant"
-date: "`r Sys.Date()`"
-bibliography: epiR_descriptive_epi.bib
-link-citations: yes
-output:
-  html_document:
-    fig_caption: true
-    css: styles.css
-    toc: false
-vignette: >
-  %\VignetteEngine{knitr::rmarkdown}
-  %\VignetteIndexEntry{Descriptive epidemiology}
-  %\VignetteEncoding{UTF-8}
-  
----
 ```{r, echo = FALSE, message = FALSE}
 
 # Use tinytex (instead of MiKTex) to generate PDFs. See -Tools -Global options -Sweave. Use tinytex.
@@ -22,6 +6,7 @@ vignette: >
 
 knitr::opts_chunk$set(collapse = T, comment = "#>")
 options(tibble.print_min = 4L, tibble.print_max = 4L)
+flextable::set_flextable_defaults(fonts_ignore = TRUE)
 ```
 
 Epidemiology is the study of the occurrence and distribution of health-related events, states, and processes in specified populations, including the study of the determinants influencing such processes, and the application of this knowledge to control relevant
@@ -29,7 +14,7 @@ health problems [@cdc:2006;@porta:2014].
 
 This vignette provides instruction on the use of R and `epiR` for descriptive epidemiological analyses, that is, to describe how the frequency of disease varies by individual, place and time.
 
-## Individual
+## Individual {#sec-individual}
 
 The frequency of disease can be reported in terms of either **prevalence** or **incidence**.
 
@@ -98,7 +83,7 @@ dat.df$labels <- dat.df$rname
 
 Create a ranked error bar plot, rotating the horizontal axis labels by 90 degrees as shown in Figure 1.
 
-```{r descepi01-fig, warning=FALSE, echo=TRUE, fig.cap="\\label{fig:descepi01}Figure 1: Ranked error bar plot showing the number of prevalent cases of disease (and its 95% confidence interval) for every 100 population units.", out.width="80%", fig.align="center"}
+```{r descepi01-fig, warning=FALSE, echo=TRUE, fig.cap = "Ranked error bar plot showing the number of prevalent cases of disease (and its 95% confidence interval) for every 100 population units.", out.width="80%", fig.align="center"}
 ggplot(data = dat.df, aes(x = rank, y = est)) +
   theme_bw() +
   geom_errorbar(aes(ymin = lower, ymax = upper), width = 0.1) +
@@ -109,7 +94,6 @@ ggplot(data = dat.df, aes(x = rank, y = est)) +
      name = "Cases per 100 individuals at risk") + 
   theme(axis.text.x = element_text(angle = 90, hjust = 1))
 ```
-
 
 If you have a large number of regions the horizontal axis labels can become crowded and difficult to read. Use the `ndelete` function to drop every `n`th region name.
 
@@ -125,18 +109,19 @@ dat.df$labels <- ndelete(x = dat.df$rname, n = 2)
 ```
 Re-draw the ranked error bar plot (Figure 2):
 
-```{r descepi02-fig, warning=FALSE, echo=TRUE, fig.cap="\\label{fig:descepi02}Figure 2: Ranked error bar plot showing the number of prevalent cases of disease (and its 95% CI) per 100 population units.", out.width="80%", fig.align="center"}
+```{r descepi02-fig, warning=FALSE, echo=TRUE, fig.cap = "Ranked error bar plot showing the number of prevalent cases of disease (and its 95% CI) per 100 population units.", out.width="80%", fig.align="center"}
 ggplot(data = dat.df, aes(x = rank, y = est)) +
   theme_bw() +
   geom_errorbar(aes(ymin = lower, ymax = upper), width = 0.1) +
   geom_point() +
-  scale_x_continuous(limits = c(0,25), breaks = dat.df$rank, labels = dat.df$labels, name = "Region") +
-  scale_y_continuous(limits = c(0,100), name = "Cases per 100 individuals at risk") + 
+  scale_x_continuous(limits = c(0,25), breaks = dat.df$rank, 
+     labels = dat.df$labels, name = "Region") +
+  scale_y_continuous(limits = c(0,100), 
+     name = "Cases per 100 individuals at risk") + 
   theme(axis.text.x = element_text(angle = 90, hjust = 1))
 ```
 
-
-## Time
+## Time {#sec-time}
 
 Epidemic curves are used to describe patterns of disease over time. Epidemic curve data are often presented in one of two formats:
 
@@ -167,7 +152,7 @@ dat.df <- dat.df[sort.list(dat.df$odate),]
 
 Plot the epidemic curve using the `ggplot2` and `scales` packages (Figure 3):
 
-```{r descepi03-fig, warning=FALSE, echo=TRUE, fig.cap="\\label{fig:descepi03}Figure 3: Frequency histogram showing counts of incident cases of disease as a function of calendar date, 26 July to 13 December 2024.", out.width = "80%", fig.align = "center"}
+```{r descepi03-fig, warning=FALSE, echo=TRUE, fig.cap = "Frequency histogram showing counts of incident cases of disease as a function of calendar date, 26 July to 13 December 2024.", out.width = "80%", fig.align = "center"}
 ggplot(data = dat.df, aes(x = odate)) +
   theme_bw() +
   geom_histogram(binwidth = 7, colour = "gray", fill = "dark blue", 
@@ -181,7 +166,7 @@ ggplot(data = dat.df, aes(x = odate)) +
 
 You may want to superimpose a smoothed line to better appreciate trend (Figure 4). Do this using the `geom_density` function in `ggplot2`:
 
-```{r descepi04-fig, warning=FALSE, echo=TRUE, fig.cap="\\label{fig:descepi04}Figure 4: Frequency histogram showing counts of incident cases of disease as a function of calendar date, 26 July to 13 December 2024. Superimposed on this plot is a smoothed estimate of case density.", out.width = "80%", fig.align = "center"}
+```{r descepi04-fig, warning=FALSE, echo=TRUE, fig.cap = "Frequency histogram showing counts of incident cases of disease as a function of calendar date, 26 July to 13 December 2024. Superimposed on this plot is a smoothed estimate of case density.", out.width = "80%", fig.align = "center"}
 ggplot(data = dat.df, aes(x = odate)) +
   theme_bw() +
   geom_histogram(binwidth = 7, colour = "gray", fill = "dark blue", 
@@ -197,7 +182,7 @@ ggplot(data = dat.df, aes(x = odate)) +
 
 Condition the epidemic curve by sex using the `facet_grid` function (Figure 5):
 
-```{r descepi05-fig, warning=FALSE, echo=TRUE, fig.cap="\\label{fig:descepi05}Figure 5: Frequency histogram showing counts of incident cases of disease as a function of calendar date, 26 July to 13 December 2024, conditioned by sex.", out.width = "80%", fig.align = "center"}
+```{r descepi05-fig, warning=FALSE, echo=TRUE, fig.cap = "Frequency histogram showing counts of incident cases of disease as a function of calendar date, 26 July to 13 December 2024, conditioned by sex.", out.width = "80%", fig.align = "center"}
 ggplot(data = dat.df, aes(x = odate)) +
   theme_bw() +
   geom_histogram(binwidth = 7, colour = "gray", fill = "dark blue", 
@@ -212,7 +197,7 @@ ggplot(data = dat.df, aes(x = odate)) +
 
 Let's say an event occurred on 31 October 2024. Mark this date on the epidemic curve using `geom_vline` (Figure 6):
 
-```{r descepi06-fig, warning=FALSE, echo=TRUE, fig.cap="\\label{fig:descepi06}Figure 6: Frequency histogram showing counts of incident cases of disease as a function of calendar date, 26 July to 13 December 2024, conditioned by sex. An event that occurred on 31 October 2024 is indicated by the vertical dashed line.", out.width = "80%", fig.align = "center"}
+```{r descepi06-fig, warning=FALSE, echo=TRUE, fig.cap = "Frequency histogram showing counts of incident cases of disease as a function of calendar date, 26 July to 13 December 2024, conditioned by sex. An event that occurred on 31 October 2024 is indicated by the vertical dashed line.", out.width = "80%", fig.align = "center"}
 ggplot(data = dat.df, aes(x = odate)) +
   theme_bw() +
   geom_histogram(binwidth = 7, colour = "gray", fill = "dark blue", 
@@ -229,7 +214,7 @@ ggplot(data = dat.df, aes(x = odate)) +
 
 Plot the total number of disease events by day, coloured by sex (Figure 7):
 
-```{r descepi07-fig, warning=FALSE, echo=TRUE, fig.cap="\\label{fig:descepi07}Figure 7: Frequency histogram showing counts of incident cases of disease as a function of calendar date, 26 July to 13 December 2024, grouped by sex.", out.width = "80%", fig.align = "center"}
+```{r descepi07-fig, warning=FALSE, echo=TRUE, fig.cap = "Frequency histogram showing counts of incident cases of disease as a function of calendar date, 26 July to 13 December 2024, grouped by sex.", out.width = "80%", fig.align = "center"}
 ggplot(data = dat.df, aes(x = odate, group = sex, fill = sex)) +
   theme_bw() +
   geom_histogram(binwidth = 7, colour = "gray", linewidth = 0.1) +
@@ -246,7 +231,7 @@ ggplot(data = dat.df, aes(x = odate, group = sex, fill = sex)) +
 
 It can be difficult to appreciate differences in male and female disease counts as a function of date with the above plot format so dodge the data instead (Figure 8):
 
-```{r descepi08-fig, warning=FALSE, echo=TRUE, fig.cap="\\label{fig:descepi08}Figure 8: Frequency histogram showing counts of incident cases of disease as a function of calendar date, 26 July to 13 December 2024, grouped by sex.", out.width = "80%", fig.align = "center"}
+```{r descepi08-fig, warning=FALSE, echo=TRUE, fig.cap = "Frequency histogram showing counts of incident cases of disease as a function of calendar date, 26 July to 13 December 2024, grouped by sex.", out.width = "80%", fig.align = "center"}
 ggplot(data = dat.df, aes(x = odate, group = sex, fill = sex)) +
   theme_bw() +
   geom_histogram(binwidth = 7, colour = "gray", linewidth = 0.1, 
@@ -281,9 +266,9 @@ dat.df$edate <- as.Date(dat.df$edate, format = "%Y-%m-%d")
 head(dat.df)
 ```
 
-Generate an epidemic curve (Figure \@ref(fig:descepi09)). Note `weight = ncas` in the aesthetics argument for `ggplot2`:
+Generate an epidemic curve (Figure 9). Note `weight = ncas` in the aesthetics argument for `ggplot2`:
 
-```{r descepi09-fig, warning=FALSE, echo=TRUE, fig.cap="\\label{fig:descepi09}Frequency histogram showing counts of incident cases of disease as a function of calendar date, 24 February 2024 to 20 July 2024.", out.width = "80%", fig.align = "center"}
+```{r descepi09-fig, warning=FALSE, echo=TRUE, fig.cap = "Frequency histogram showing counts of incident cases of disease as a function of calendar date, 24 February 2024 to 20 July 2024.", out.width = "80%", fig.align = "center"}
 ggplot() +
   theme_bw() +
   geom_histogram(dat.df, mapping = aes(x = edate, weight = ncas), binwidth = 1, 
@@ -304,7 +289,7 @@ max(cumsum(dat.df$ncas))
 
 At the end of the follow-up period the cumulative number of cases was 1834. What we need to do is to get our 0 to 1834 cumulative case numbers to 'fit' into the 0 to 125 vertical axis limits of the epidemic curve. A reasonable approach would be to: (1) divide cumulative case numbers by a number so that the maximum cumulative case number divided by our selected number roughly equals the maximum number of cases identified per day; for this example, 15 would be a good choice (1834 / 15 = 122); and (2) set `sec.axis = sec_axis(~ . * 15)` to multiply the values that appear on the primary vertical axis by 15 for the labels that appear on the secondary vertical axis:
 
-```{r descepi10-fig, warning=FALSE, echo=TRUE, fig.cap="\\label{fig:descepi10} Figure 10: Frequency histogram showing counts of incident cases of disease as a function of calendar date, 24 February 2024 to 20 July 2024. Superimposed on this plot is a line showing cumulative case numbers.", out.width = "80%", fig.align = "center"}
+```{r descepi10-fig, warning=FALSE, echo=TRUE, fig.cap = "Frequency histogram showing counts of incident cases of disease as a function of calendar date, 24 February 2024 to 20 July 2024. Superimposed on this plot is a line showing cumulative case numbers.", out.width = "80%", fig.align = "center"}
 ggplot() +
   theme_bw() +
   geom_histogram(data = dat.df, mapping = aes(x = edate, weight = ncas), 
@@ -320,7 +305,7 @@ ggplot() +
 
 Finally, we might want to superimpose a line representing the rolling average of case numbers (Figure 11). Calculate the 5-day rolling mean use the `rollmean` function in the contributed `zoo` package:
 
-```{r descepi11-fig, warning=FALSE, echo=TRUE, fig.cap="\\label{fig:descepi11}Figure 11: Frequency histogram showing counts of incident cases of disease as a function of calendar date, 24 February 2024 to 20 July 2024. Superimposed on this plot is the 5-day rolling mean number of cases per day.", out.width = "80%", fig.align = "center"}
+```{r descepi11-fig, warning=FALSE, echo=TRUE, fig.cap = "Frequency histogram showing counts of incident cases of disease as a function of calendar date, 24 February 2024 to 20 July 2024. Superimposed on this plot is the 5-day rolling mean number of cases per day.", out.width = "80%", fig.align = "center"}
 dat.df$rncas <- rollmean(x = dat.df$ncas, k = 5, fill = NA)
 
 ggplot() +
@@ -336,7 +321,7 @@ ggplot() +
   theme(axis.text.x = element_text(angle = 90, hjust = 1))
 ```
 
-## Place
+## Place {#sec-place}
 
 Two types of maps are often used when describing patterns of disease by place:
 
@@ -353,12 +338,12 @@ library(sf); library(spData); library(plyr); library(RColorBrewer);
 library(sp); library(spatstat)
 
 nyage65utm.sf <- st_read(dsn = system.file("shapes/NY8_bna_utm18.gpkg",
-   package = "spData")[1])
+   package = "spData")[1], quiet = TRUE)
 ```
 
 The `nyage65utm.sf` simple features object lists for each census tract the percentage of individuals aged greater than 65 years. Here we make a choropleth map and position the legend at the bottom of the plot and control the width of the legend using `legend.key.width` in the `theme` argument (Figure 12):
 
-```{r descepi12-fig, warning=FALSE, echo=TRUE, fig.cap="\\label{fig:descepi12}Figure 12: Map of an area of New York, USA showing for each census tract the percentage of individuals aged greater than 65 years.", out.width = "100%", fig.align = "center"}
+```{r descepi12-fig, warning=FALSE, echo=TRUE, fig.cap = "Map of an area of New York, USA showing for each census tract the percentage of individuals aged greater than 65 years.", out.width = "75%", fig.align = "center"}
 ggplot() + 
    theme_bw() +
    geom_sf(data = nyage65utm.sf, aes(fill = PCTAGE65P), colour = "dark grey") + 
@@ -419,7 +404,7 @@ mformat <- function(){
 
 And make the plot (Figure 13):
 
-```{r descepi13-fig, warning=FALSE, echo=TRUE, fig.cap="\\label{fig:descepi13}Figure 13: Point map showing the place of residence of individuals diagnosed with laryngeal cancer and lung cancer, Copull Lancashire, UK, 1972 to 1980.", out.width = "80%", fig.align = "center"}
+```{r descepi13-fig, warning=FALSE, echo=TRUE, fig.cap = "Point map showing the place of residence of individuals diagnosed with laryngeal cancer and lung cancer, Copull Lancashire, UK, 1972 to 1980.", out.width = "75%", fig.align = "center"}
 ggplot() +
   theme_bw() +
   geom_sf(data = chlarynxbng.sf, aes(colour = status, shape = status)) +

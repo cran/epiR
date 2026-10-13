@@ -50,6 +50,8 @@ If a value is entered for \code{N} a finite population correction factor (Cochra
 
 Power calculations used in this function are based on the uncorrected chi-square (as opposed to Fisher's exact) test.
 
+When \code{nfractional = FALSE} the calculated number of cases and controls is rounded up to the next highest integer. The total number of study subjects is then the rounded number of cases plus the rounded number of controls.
+
 }
 
 \value{
@@ -148,8 +150,8 @@ epi.sscc(N = NA, OR = 2.0, p1 = NA, p0 = 0.20, n = NA, power = 0.90, r = 3,
    phi.coef = 0, design = 1, sided.test = 2, nfractional = FALSE, 
    conf.level = 0.95, method = "unmatched", fleiss = FALSE)
 
-## A total of 620 subjects need to be enrolled in the study: 155 cases and 
-## 465 controls.
+## A total of 619 subjects need to be enrolled in the study: 155 cases and 
+## 464 controls.
 
 ## An alternative is to conduct a matched case-control study rather than the 
 ## unmatched design outlined above. One case will be matched to one control 
@@ -195,9 +197,11 @@ library(ggplot2)
 
 ggplot(data = dat.df05, aes(x = p0, y = OR, z = n.total)) +
   theme_bw() +
-  geom_contour(aes(colour = ..level..), breaks = breaks) +
-  scale_x_continuous(limits = c(0,1), name = "Proportion of controls exposed") +
-  scale_y_continuous(limits = c(1,6), name = "Minimum OR to detect")
+  geom_contour(aes(colour = after_stat(level)), breaks = breaks) +
+  scale_x_continuous(limits = c(0, 1), 
+     name = "Proportion of controls exposed") +
+  scale_y_continuous(limits = c(1, 6), 
+     name = "Minimum OR to detect")
 }
 
 
@@ -224,8 +228,8 @@ epi.sscc(N = NA, OR = 3.0, p1 = NA, p0 = 0.60, n = NA, power = 0.80, r = 3,
    phi.coef = 0.2, design = 1, sided.test = 2, nfractional = FALSE, 
    conf.level = 0.95, method = "matched", fleiss = FALSE)
 
-## A total of 204 subjects need to be enrolled in the study: 51 cases and 
-## 153 controls.
+## A total of 203 subjects need to be enrolled in the study: 51 cases and 
+## 152 controls.
 
 }
 

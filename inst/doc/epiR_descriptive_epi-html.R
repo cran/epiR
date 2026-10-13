@@ -5,6 +5,7 @@
 
 knitr::opts_chunk$set(collapse = T, comment = "#>")
 options(tibble.print_min = 4L, tibble.print_max = 4L)
+flextable::set_flextable_defaults(fonts_ignore = TRUE)
 
 ## ----message = FALSE----------------------------------------------------------
 library(epiR); library(ggplot2); library(scales); library(zoo)
@@ -40,7 +41,7 @@ dat.df <- dat.df[sort.list(dat.df$est),]
 dat.df$rank <- 1:nrow(dat.df)
 dat.df$labels <- dat.df$rname
 
-## ----descepi01-fig, warning=FALSE, echo=TRUE, fig.cap="\\label{fig:descepi01}Figure 1: Ranked error bar plot showing the number of prevalent cases of disease (and its 95% confidence interval) for every 100 population units.", out.width="80%", fig.align="center"----
+## ----descepi01-fig, warning=FALSE, echo=TRUE, fig.cap = "Ranked error bar plot showing the number of prevalent cases of disease (and its 95% confidence interval) for every 100 population units.", out.width="80%", fig.align="center"----
 ggplot(data = dat.df, aes(x = rank, y = est)) +
   theme_bw() +
   geom_errorbar(aes(ymin = lower, ymax = upper), width = 0.1) +
@@ -61,13 +62,15 @@ ndelete <- function(x, n){
 
 dat.df$labels <- ndelete(x = dat.df$rname, n = 2)
 
-## ----descepi02-fig, warning=FALSE, echo=TRUE, fig.cap="\\label{fig:descepi02}Figure 2: Ranked error bar plot showing the number of prevalent cases of disease (and its 95% CI) per 100 population units.", out.width="80%", fig.align="center"----
+## ----descepi02-fig, warning=FALSE, echo=TRUE, fig.cap = "Ranked error bar plot showing the number of prevalent cases of disease (and its 95% CI) per 100 population units.", out.width="80%", fig.align="center"----
 ggplot(data = dat.df, aes(x = rank, y = est)) +
   theme_bw() +
   geom_errorbar(aes(ymin = lower, ymax = upper), width = 0.1) +
   geom_point() +
-  scale_x_continuous(limits = c(0,25), breaks = dat.df$rank, labels = dat.df$labels, name = "Region") +
-  scale_y_continuous(limits = c(0,100), name = "Cases per 100 individuals at risk") + 
+  scale_x_continuous(limits = c(0,25), breaks = dat.df$rank, 
+     labels = dat.df$labels, name = "Region") +
+  scale_y_continuous(limits = c(0,100), 
+     name = "Cases per 100 individuals at risk") + 
   theme(axis.text.x = element_text(angle = 90, hjust = 1))
 
 ## -----------------------------------------------------------------------------
@@ -84,7 +87,7 @@ dat.df$odate <- as.Date(dat.df$odate, format = "%Y-%m-%d")
 # Sort the data in order of odate:
 dat.df <- dat.df[sort.list(dat.df$odate),] 
 
-## ----descepi03-fig, warning=FALSE, echo=TRUE, fig.cap="\\label{fig:descepi03}Figure 3: Frequency histogram showing counts of incident cases of disease as a function of calendar date, 26 July to 13 December 2024.", out.width = "80%", fig.align = "center"----
+## ----descepi03-fig, warning=FALSE, echo=TRUE, fig.cap = "Frequency histogram showing counts of incident cases of disease as a function of calendar date, 26 July to 13 December 2024.", out.width = "80%", fig.align = "center"----
 ggplot(data = dat.df, aes(x = odate)) +
   theme_bw() +
   geom_histogram(binwidth = 7, colour = "gray", fill = "dark blue", 
@@ -95,7 +98,7 @@ ggplot(data = dat.df, aes(x = odate)) +
      name = "Number of cases") +
   theme(axis.text.x = element_text(angle = 90, hjust = 1))
 
-## ----descepi04-fig, warning=FALSE, echo=TRUE, fig.cap="\\label{fig:descepi04}Figure 4: Frequency histogram showing counts of incident cases of disease as a function of calendar date, 26 July to 13 December 2024. Superimposed on this plot is a smoothed estimate of case density.", out.width = "80%", fig.align = "center"----
+## ----descepi04-fig, warning=FALSE, echo=TRUE, fig.cap = "Frequency histogram showing counts of incident cases of disease as a function of calendar date, 26 July to 13 December 2024. Superimposed on this plot is a smoothed estimate of case density.", out.width = "80%", fig.align = "center"----
 ggplot(data = dat.df, aes(x = odate)) +
   theme_bw() +
   geom_histogram(binwidth = 7, colour = "gray", fill = "dark blue", 
@@ -108,7 +111,7 @@ ggplot(data = dat.df, aes(x = odate)) +
      name = "Number of cases") +
   theme(axis.text.x = element_text(angle = 90, hjust = 1))
 
-## ----descepi05-fig, warning=FALSE, echo=TRUE, fig.cap="\\label{fig:descepi05}Figure 5: Frequency histogram showing counts of incident cases of disease as a function of calendar date, 26 July to 13 December 2024, conditioned by sex.", out.width = "80%", fig.align = "center"----
+## ----descepi05-fig, warning=FALSE, echo=TRUE, fig.cap = "Frequency histogram showing counts of incident cases of disease as a function of calendar date, 26 July to 13 December 2024, conditioned by sex.", out.width = "80%", fig.align = "center"----
 ggplot(data = dat.df, aes(x = odate)) +
   theme_bw() +
   geom_histogram(binwidth = 7, colour = "gray", fill = "dark blue", 
@@ -120,7 +123,7 @@ ggplot(data = dat.df, aes(x = odate)) +
      name = "Number of cases") +
   theme(axis.text.x = element_text(angle = 90, hjust = 1))
 
-## ----descepi06-fig, warning=FALSE, echo=TRUE, fig.cap="\\label{fig:descepi06}Figure 6: Frequency histogram showing counts of incident cases of disease as a function of calendar date, 26 July to 13 December 2024, conditioned by sex. An event that occurred on 31 October 2024 is indicated by the vertical dashed line.", out.width = "80%", fig.align = "center"----
+## ----descepi06-fig, warning=FALSE, echo=TRUE, fig.cap = "Frequency histogram showing counts of incident cases of disease as a function of calendar date, 26 July to 13 December 2024, conditioned by sex. An event that occurred on 31 October 2024 is indicated by the vertical dashed line.", out.width = "80%", fig.align = "center"----
 ggplot(data = dat.df, aes(x = odate)) +
   theme_bw() +
   geom_histogram(binwidth = 7, colour = "gray", fill = "dark blue", 
@@ -134,7 +137,7 @@ ggplot(data = dat.df, aes(x = odate)) +
   geom_vline(aes(xintercept = as.Date("31/10/2024", format = "%d/%m/%Y")), 
    linetype = "dashed")
 
-## ----descepi07-fig, warning=FALSE, echo=TRUE, fig.cap="\\label{fig:descepi07}Figure 7: Frequency histogram showing counts of incident cases of disease as a function of calendar date, 26 July to 13 December 2024, grouped by sex.", out.width = "80%", fig.align = "center"----
+## ----descepi07-fig, warning=FALSE, echo=TRUE, fig.cap = "Frequency histogram showing counts of incident cases of disease as a function of calendar date, 26 July to 13 December 2024, grouped by sex.", out.width = "80%", fig.align = "center"----
 ggplot(data = dat.df, aes(x = odate, group = sex, fill = sex)) +
   theme_bw() +
   geom_histogram(binwidth = 7, colour = "gray", linewidth = 0.1) +
@@ -148,7 +151,7 @@ ggplot(data = dat.df, aes(x = odate, group = sex, fill = sex)) +
   scale_fill_manual(values = c("#d46a6a", "#738ca6"), name = "Sex") +
   theme(legend.position = "bottom")
 
-## ----descepi08-fig, warning=FALSE, echo=TRUE, fig.cap="\\label{fig:descepi08}Figure 8: Frequency histogram showing counts of incident cases of disease as a function of calendar date, 26 July to 13 December 2024, grouped by sex.", out.width = "80%", fig.align = "center"----
+## ----descepi08-fig, warning=FALSE, echo=TRUE, fig.cap = "Frequency histogram showing counts of incident cases of disease as a function of calendar date, 26 July to 13 December 2024, grouped by sex.", out.width = "80%", fig.align = "center"----
 ggplot(data = dat.df, aes(x = odate, group = sex, fill = sex)) +
   theme_bw() +
   geom_histogram(binwidth = 7, colour = "gray", linewidth = 0.1, 
@@ -175,7 +178,7 @@ dat.df <- data.frame(edate, ncas)
 dat.df$edate <- as.Date(dat.df$edate, format = "%Y-%m-%d")
 head(dat.df)
 
-## ----descepi09-fig, warning=FALSE, echo=TRUE, fig.cap="\\label{fig:descepi09}Frequency histogram showing counts of incident cases of disease as a function of calendar date, 24 February 2024 to 20 July 2024.", out.width = "80%", fig.align = "center"----
+## ----descepi09-fig, warning=FALSE, echo=TRUE, fig.cap = "Frequency histogram showing counts of incident cases of disease as a function of calendar date, 24 February 2024 to 20 July 2024.", out.width = "80%", fig.align = "center"----
 ggplot() +
   theme_bw() +
   geom_histogram(dat.df, mapping = aes(x = edate, weight = ncas), binwidth = 1, 
@@ -188,7 +191,7 @@ ggplot() +
 ## -----------------------------------------------------------------------------
 max(cumsum(dat.df$ncas))
 
-## ----descepi10-fig, warning=FALSE, echo=TRUE, fig.cap="\\label{fig:descepi10} Figure 10: Frequency histogram showing counts of incident cases of disease as a function of calendar date, 24 February 2024 to 20 July 2024. Superimposed on this plot is a line showing cumulative case numbers.", out.width = "80%", fig.align = "center"----
+## ----descepi10-fig, warning=FALSE, echo=TRUE, fig.cap = "Frequency histogram showing counts of incident cases of disease as a function of calendar date, 24 February 2024 to 20 July 2024. Superimposed on this plot is a line showing cumulative case numbers.", out.width = "80%", fig.align = "center"----
 ggplot() +
   theme_bw() +
   geom_histogram(data = dat.df, mapping = aes(x = edate, weight = ncas), 
@@ -201,7 +204,7 @@ ggplot() +
   guides(fill = "none") +
   theme(axis.text.x = element_text(angle = 90, hjust = 1))
 
-## ----descepi11-fig, warning=FALSE, echo=TRUE, fig.cap="\\label{fig:descepi11}Figure 11: Frequency histogram showing counts of incident cases of disease as a function of calendar date, 24 February 2024 to 20 July 2024. Superimposed on this plot is the 5-day rolling mean number of cases per day.", out.width = "80%", fig.align = "center"----
+## ----descepi11-fig, warning=FALSE, echo=TRUE, fig.cap = "Frequency histogram showing counts of incident cases of disease as a function of calendar date, 24 February 2024 to 20 July 2024. Superimposed on this plot is the 5-day rolling mean number of cases per day.", out.width = "80%", fig.align = "center"----
 dat.df$rncas <- rollmean(x = dat.df$ncas, k = 5, fill = NA)
 
 ggplot() +
@@ -221,9 +224,9 @@ library(sf); library(spData); library(plyr); library(RColorBrewer);
 library(sp); library(spatstat)
 
 nyage65utm.sf <- st_read(dsn = system.file("shapes/NY8_bna_utm18.gpkg",
-   package = "spData")[1])
+   package = "spData")[1], quiet = TRUE)
 
-## ----descepi12-fig, warning=FALSE, echo=TRUE, fig.cap="\\label{fig:descepi12}Figure 12: Map of an area of New York, USA showing for each census tract the percentage of individuals aged greater than 65 years.", out.width = "100%", fig.align = "center"----
+## ----descepi12-fig, warning=FALSE, echo=TRUE, fig.cap = "Map of an area of New York, USA showing for each census tract the percentage of individuals aged greater than 65 years.", out.width = "75%", fig.align = "center"----
 ggplot() + 
    theme_bw() +
    geom_sf(data = nyage65utm.sf, aes(fill = PCTAGE65P), colour = "dark grey") + 
@@ -265,7 +268,7 @@ mformat <- function(){
    function(x) format(x / 1000, digits = 2)
 }
 
-## ----descepi13-fig, warning=FALSE, echo=TRUE, fig.cap="\\label{fig:descepi13}Figure 13: Point map showing the place of residence of individuals diagnosed with laryngeal cancer and lung cancer, Copull Lancashire, UK, 1972 to 1980.", out.width = "80%", fig.align = "center"----
+## ----descepi13-fig, warning=FALSE, echo=TRUE, fig.cap = "Point map showing the place of residence of individuals diagnosed with laryngeal cancer and lung cancer, Copull Lancashire, UK, 1972 to 1980.", out.width = "75%", fig.align = "center"----
 ggplot() +
   theme_bw() +
   geom_sf(data = chlarynxbng.sf, aes(colour = status, shape = status)) +

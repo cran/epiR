@@ -1,0 +1,32 @@
+% Body: serif (Palatino, with matching math). Headings: Helvetica
+\usepackage[scaled=0.95]{helvet}
+
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage[font=footnotesize,labelfont=bf]{caption}
+\usepackage{titlesec}
+\usepackage{fancyvrb}
+
+% Paragraphs: no indent, small gap
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt plus 1pt}
+
+% Headings: bold sans-serif
+\titleformat{\section}{\normalfont\sffamily\Large\bfseries}{\thesection}{1em}{}
+\titleformat{\subsection}{\normalfont\sffamily\large\bfseries}{\thesubsection}{1em}{}
+\titleformat{\subsubsection}{\normalfont\sffamily\normalsize\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{3ex plus 1ex}{2ex}
+\titlespacing*{\subsection}{0pt}{2.5ex plus 1ex}{1.5ex}
+\titlespacing*{\subsubsection}{0pt}{2.5ex plus 1ex}{1.5ex}
+
+% Slightly looser table rows
+\renewcommand{\arraystretch}{1.2}
+
+% Section numbering
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\renewcommand{\thesubsubsection}{\thesubsection.\arabic{subsubsection}}
+
+\captionsetup{font={footnotesize,sf},labelfont=bf}
+
+\DefineVerbatimEnvironment{Sinput}{Verbatim}{fontshape=n, fontfamily=tt}
+\DefineVerbatimEnvironment{Soutput}{Verbatim}{fontshape=n, fontfamily=tt}

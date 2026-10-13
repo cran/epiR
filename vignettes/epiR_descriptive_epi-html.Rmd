@@ -1,0 +1,20 @@
+---
+title: "Descriptive Epidemiology using epiR"
+author: "Mark Stevenson and Evan Sergeant"
+date: "`r format(Sys.Date(), '%d %b %Y')`"
+bibliography: content/epiR_descriptive_epi.bib
+nocite: '@*'
+link-citations: yes
+output:
+  bookdown::html_document2:
+    number_sections: false
+    css: styles.css
+    toc: false
+vignette: >
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteIndexEntry{Descriptive Epidemiology using epiR (HTML)}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, child='content/epiR_descriptive.Rmd'}
+```

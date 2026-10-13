@@ -190,6 +190,7 @@
     p0.n <- (p0 * (1 - p1) - phi.coef * sqrt(pq)) / (1 - p1)
     
     tm <- ee.psi <- ee.one <- nu.psi <- nu.one <- rep(NA, r)
+    
     for(m in 1:r){
       tm[m] <- p1 * choose(r, m - 1) * ((p0.p)^(m - 1)) * ((1 - p0.p)^(r - m + 1)) + (1 - p1) * choose(r,m) * ((p0.n)^m) * ((1 - p0.n))^(r - m)
       ee.psi[m] <- m * tm[m] * psi / (m * psi + r - m + 1)
@@ -221,18 +222,18 @@
     p1c <- n1c / n.totalc
     p0c <- n0c / n.totalc
     
-    # Finite population correction:
+    # Finite population correction --- will return NA is N = NA:
     n.totala <- n.totalc / (1 + (n.totalc / N))
     n1a <- p1c * n.totala
     n0a <- p0c * n.totala
     
-    # If N missing, return the crude sample size estimates, otherwise adjusted:
+    # If N = NA, return the crude sample size estimates, otherwise adjusted:
     n1 <- ifelse(is.na(N), n1c, n1a)
     n0 <- ifelse(is.na(N), n0c, n0a)
     
     # Round after you've calculated n.ssu and n.psu, after Machin et al. (2018) pp. 205: 
     n1 <- ifelse(nfractional == TRUE, n1, ceiling(n1))
-    n0 <- ifelse(nfractional == TRUE, n1, ceiling(n0))
+    n0 <- ifelse(nfractional == TRUE, n0, ceiling(n0))
     n.total <- n1 + n0
     
     rval <- list(n.total = n.total, n.case = n1, n.control = n0, power = power, OR = OR)

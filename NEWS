@@ -1,3 +1,19 @@
+CHANGES IN epiR VERSION 3.0.0
+SIGNIFICANT USER-VISIBLE CHANGES
+
+    o PDF versions of vignettes.
+    [Suggested by Mark Stevenson]
+    
+    o Bug in epi.sscc sample size calculation when nfractional = TRUE and method = "matched" corrected. Function documentation updated.
+    [Spotted by Yijie Zhang]
+
+CHANGES IN epiR VERSION 2.0.99
+SIGNIFICANT USER-VISIBLE CHANGES
+
+    o New function epi.iref calculates diagnostic sensitivity and specificity using an imperfect reference test.
+    [Suggested by Ahmad Rabiee]
+    
+
 CHANGES IN epiR VERSION 2.0.99
 SIGNIFICANT USER-VISIBLE CHANGES
 

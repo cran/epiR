@@ -6,6 +6,30 @@
 library(dplyr); library(flextable); library(knitr); library(officer); library(tidyr); library(bookdown)
 knitr::opts_chunk$set(collapse = T, comment = "#>")
 options(tibble.print_min = 4L, tibble.print_max = 4L)
+flextable::set_flextable_defaults(fonts_ignore = TRUE)
+
+# Settings to get warning messages to wrap:
+knitr::opts_chunk$set(comment = "#>")
+
+wrap_hook <- function(type, width = 80) {
+  old <- knitr::knit_hooks$get(type)
+  function(x, options) {
+    pre <- options$comment
+    x <- unlist(strsplit(x, "\n"))
+    # Strip the comment prefix:
+    x <- sub(paste0("^", pre, " ?"), "", x)          
+    x <- strwrap(paste(x, collapse = " "), width = width - nchar(pre) - 1)
+    # Re-add prefix to each line:
+    x <- paste0(paste(pre, x, collapse = "\n"), "\n") 
+    old(x, options)
+  }
+}
+
+knitr::knit_hooks$set(
+  warning = wrap_hook("warning"),
+  message = wrap_hook("message"),
+  error   = wrap_hook("error")
+)
 
 ## ----tab-twobytwo, echo = FALSE-----------------------------------------------
 twobytwo.df <- data.frame("exp" = c("Test+","Test-","Total"), "dpos" = c("a","c","a + c"), "dneg" = c("b","d","b + d"), "total" = c("a + b","c + d","a + b + c + d"))
@@ -36,7 +60,11 @@ ft
 ## ----message = FALSE----------------------------------------------------------
 library(epiR)
 
-# If there are 744 disease positive individuals and 670 of them are test positive that means 744 - 670 = 74 are test negative. Similarly, if there are 842 disease negative individuals and 640 of them are test negative then 842 - 640 = 202 are test positive. Enter the subject counts for the 2 by 2 table directly into R as a vector. 
+# If there are 744 disease positive individuals and 670 of them are test 
+# positive that means 744 - 670 = 74 are test negative. Similarly, if there 
+# are 842 disease negative individuals and 640 of them are test negative then 
+# 842 - 640 = 202 are test positive. Enter the subject counts for the 2 by 2 
+# table directly into R as a vector. 
 
 dat.v01 <- c(670,202,74,640)
 rval.tes01 <- epi.tests(dat.v01, method = "exact", digits = 2, conf.level = 0.95)
@@ -105,12 +133,16 @@ tmp <- epi.conf(dat = as.matrix(dat.df[,3:4]), ctype = "prevalence",
    method = "exact", N = 1000, design = 1, conf.level = 0.95)
 dat.df <- cbind(dat.df, tmp); dat.df
 
-# The diagnostic sensitivity and specificity of the IFAT is 0.784 (95% CI 0.716 to 0.842) and 0.951 (95% CI 0.930 to 0.967), respectively.
+# The diagnostic sensitivity and specificity of the IFAT is 0.784 (95% CI 0.716 
+# to 0.842) and 0.951 (95% CI 0.930 to 0.967), respectively.
 
-# The diagnostic sensitivity and specificity of the PCR is 0.926 (95% CI 0.877 to 0.960) and 0.979 (95% CI 0.964 to 0.989), respectively. 
+# The diagnostic sensitivity and specificity of the PCR is 0.926 (95% CI 0.877 
+# to 0.960) and 0.979 (95% CI 0.964 to 0.989), respectively. 
 
 ## ----message = FALSE----------------------------------------------------------
-# Create a matrix listing the point estimate, lower 95% confidence limit and upper 95% confidence limit (as columns) for the diagnostic sensitivity of each test (as rows):
+# Create a matrix listing the point estimate, lower 95% confidence limit and 
+# upper 95% confidence limit (as columns) for the diagnostic sensitivity of 
+# each test (as rows):
 
 se <- matrix(c(0.784,0.716,0.842,0.926,0.877,0.960), ncol = 3, 
    byrow = TRUE); se
@@ -127,25 +159,41 @@ rsu.dxtest(se = se, sp = sp, covar.pos = 0.035, covar.neg = -0.001,
 
 ## ----message = FALSE----------------------------------------------------------
 dat.m01 <- as.matrix(cbind(26,200))
-epi.conf(dat.m01, ctype = "prevalence", method = "wilson", N = 1000, design = 1, conf.level = 0.95)
+epi.conf(dat.m01, ctype = "prevalence", method = "wilson", N = 1000, 
+   design = 1, conf.level = 0.95)
 
 ## ----message = FALSE----------------------------------------------------------
-epi.prev(pos = 26, tested = 200, se = 0.30, sp = 0.96, method = "wilson", units = 1, conf.level = 0.95)
+epi.prev(pos = 26, tested = 200, se = 0.30, sp = 0.96, method = "wilson", 
+   units = 1, conf.level = 0.95)
+
+## ----warning = FALSE----------------------------------------------------------
+epi.prev(pos = 50, tested = 125, se = 0.50, sp = 0.95, method = "wilson", 
+   units = 1, conf.level = 0.95)
 
 ## ----message = FALSE----------------------------------------------------------
-epi.prev(pos = 50, tested = 125, se = 0.50, sp = 0.95, method = "wilson", units = 1, conf.level = 0.95)
+
+epi.prev(pos = 10, tested = 125, se = 0.95, sp = 0.80, 
+   method = "wilson", tp.method = "rogan.gladen", bayes.variant = NULL, 
+   units = 100, conf.level = 0.95)
 
 ## ----message = FALSE----------------------------------------------------------
-epi.prev(pos = 5, tested = 125, se = 0.50, sp = 0.95, method = "wilson", units = 1, conf.level = 0.95)
+
+epi.prev(pos = 6, tested = 125, se = 0.95, sp = 0.95, 
+   method = "wilson", tp.method = "simplified.bayes", 
+   bayes.variant = "mode.hpd", units = 100, conf.level = 0.95)$tp
 
 ## ----message = FALSE----------------------------------------------------------
 epi.fpos(n = 290, pstar = 0.001, se.u = 0.96, sp.u = 0.92, conf.level = 0.95)
 
 ## ----message = FALSE----------------------------------------------------------
-epi.ssdetect(N = 2500, pstar = 0.01, se = 0.96, sp = 0.92, interpretation = "series", covar = c(0,0), nfractional = FALSE, se.psu = 0.95, ss.se = 0.95)
+epi.ssdetect(N = 2500, pstar = 0.01, se = 0.96, sp = 0.92, 
+   interpretation = "series", covar = c(0,0), nfractional = FALSE, 
+   se.psu = 0.95, ss.se = 0.95)
 
 ## ----message = FALSE----------------------------------------------------------
-rsu.sssep.rsfreecalc(N = 584, pstar = 0.05, mse.p = 0.95, msp.p = 0.95, se.u = 0.514, sp.u = 0.993, method = "hypergeometric", max.ss = 32000)$summary
+rsu.sssep.rsfreecalc(N = 584, pstar = 0.05, mse.p = 0.95, msp.p = 0.95, 
+   se.u = 0.514, sp.u = 0.993, method = "hypergeometric", 
+   max.ss = 32000)$summary
 
 ## ----message = FALSE----------------------------------------------------------
 rsu.sep.rsfreecalc(N = 584, n = 584, c = 11, pstar = 0.05, se.u = 0.514, sp.u = 0.993)
@@ -167,11 +215,13 @@ rsu.sep.rspool(r = 70, k = 5, pstar = 0.01, pse = 0.90, psp = 1)
 
 ## ----message = FALSE----------------------------------------------------------
 epi.nomogram(pretest.ppos = 0.35, se = 0.9750, sp = 0.9400,
-   tconf.int = 0.95, method = "exact", verbose = TRUE, cred.int = 0.95, nsim = 999)$postest.ppos
+   tconf.int = 0.95, method = "exact", verbose = TRUE, 
+   cred.int = 0.95, nsim = 999)$postest.ppos
 
 ## ----message = FALSE----------------------------------------------------------
 epi.nomogram(pretest.ppos = 0.001, se = 0.9750, sp = 0.9400,
-   tconf.int = 0.95, method = "exact", verbose = TRUE, cred.int = 0.95, nsim = 999)$postest.ppos
+   tconf.int = 0.95, method = "exact", verbose = TRUE, 
+   cred.int = 0.95, nsim = 999)$postest.ppos
 
 ## ----message = FALSE----------------------------------------------------------
 epi.nomogram(pretest.ppos = 0.001, se = c(0.9750,0.9426,0.9918),
