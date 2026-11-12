@@ -1,11 +1,11 @@
-"epi.ssclus2estb" <- function(N.psu = NA, b, Py, epsilon, error = "relative", rho, nfractional = FALSE, conf.level = 0.95){
+"epi.ssclus2estb" <- function(N.psu = NA, b, Py, epsilon, error = "relative", rho, se, sp, nfractional = FALSE, conf.level = 0.95){
   N. <- 1 - ((1 - conf.level) / 2)
   z <- qnorm(N., mean = 0, sd = 1)
   
   epsilon.a <- ifelse(error == "absolute", epsilon, Py * epsilon)
 
   # Estimate of the required standard error:
-  se <- epsilon.a / z
+  # se <- epsilon.a / z
   
   # Design effect when clusters are of different size:
   if(length(b) == 2){
@@ -17,8 +17,13 @@
     bcv <- bsigma / bbar
     D <- 1 + ((bcv^2 + 1) * bbar - 1) * rho
     
-    # Crude number of primary and secondary sampling units:
-    n.ssuc <- (z^2 * Py * (1 - Py)) * D / epsilon.a^2
+    # Crude number of secondary sampling units --- Equation 2 from Humphry et al. (2004):
+    p01 <- (z / epsilon.a)^2
+    p02.u <- ((se * Py) + (1 - sp) * (1 - Py))  * (1 - (se * Py) - (1 - sp) * (1 - Py))
+    p02.l <- (se + sp - 1)^2 
+    n.ssuc <- p01 * (p02.u / p02.l) * D
+    
+    # Crude number of primary asampling units:
     n.psuc <- n.ssuc / bbar
     
     # Finite corrected number of primary and secondary sampling units:
@@ -31,8 +36,13 @@
     if(length(b) == 1){
       D <- 1 + ((b - 1) * rho)
       
-      # Crude number of primary and secondary sampling units:
-      n.ssuc <- (z^2 * Py * (1 - Py)) * D / epsilon.a^2
+      # Crude number of secondary sampling units --- Equation 2 from Humphry et al. (2004):
+      p01 <- (z / epsilon.a)^2
+      p02.u <- ((se * Py) + (1 - sp) * (1 - Py))  * (1 - (se * Py) - (1 - sp) * (1 - Py))
+      p02.l <- (se + sp - 1)^2 
+      n.ssuc <- p01 * (p02.u / p02.l) * D
+      
+      # Crude number of secondary sampling units:
       n.psuc <- n.ssuc / b
       
       # Finite corrected number of primary and secondary sampling units:

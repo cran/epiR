@@ -12,7 +12,7 @@ Sample size to estimate a binary outcome using one-stage cluster sampling.
 
 \usage{
 epi.ssclus1estb(N.psu = NA, b, Py, epsilon, error = "relative", 
-   rho, nfractional = FALSE, conf.level = 0.95)
+   rho, se, sp, nfractional = FALSE, conf.level = 0.95)
 }
 
 \arguments{
@@ -22,6 +22,8 @@ epi.ssclus1estb(N.psu = NA, b, Py, epsilon, error = "relative",
   \item{epsilon}{scalar number, the maximum difference between the estimate and the unknown population value expressed in absolute or relative terms.}
   \item{error}{character string. Options are \code{absolute} for absolute error and \code{relative} for relative error.}
   \item{rho}{scalar number, the intracluster correlation coefficient.}
+  \item{se}{the diagnostic sensitivity of the method used to detect positive outcomes (0 - 1).}
+  \item{sp}{the diagnostic specificity of the method used to detect positive outcomes (0 - 1).}  
   \item{nfractional}{logical, return fractional sample size.}  
   \item{conf.level}{scalar, defining the level of confidence in the computed result.}
 }
@@ -73,7 +75,8 @@ Machin D, Campbell MJ, Tan SB, Tan SH (2018). Sample Sizes for Clinical, Laborat
 ## (i.e., clusters) would need to be sampled?
 
 epi.ssclus1estb(N.psu = NA, b = 75, Py = 0.46, epsilon = 0.10, 
-   error = "relative", rho = 0.20, nfractional = FALSE, conf.level = 0.90)
+   error = "relative", rho = 0.20, se = 1, sp = 1, nfractional = FALSE, 
+   conf.level = 0.90)
 
 ## A total of 67 villages need to be sampled to meet the specifications 
 ## of this study.
@@ -85,7 +88,8 @@ epi.ssclus1estb(N.psu = NA, b = 75, Py = 0.46, epsilon = 0.10,
 ## per village is (180 - 40) / 4 = 35. How many villages need to be sampled?
 
 epi.ssclus1estb(N.psu = NA, b = c(75,35), Py = 0.46, epsilon = 0.10, 
-   error = "relative", rho = 0.20, nfractional = FALSE, conf.level = 0.90)
+   error = "relative", rho = 0.20, se = 1, sp = 1, nfractional = FALSE, 
+   conf.level = 0.90)
 
 ## A total of 81 villages need to be sampled to meet the specifications 
 ## of this study.
@@ -95,7 +99,8 @@ epi.ssclus1estb(N.psu = NA, b = c(75,35), Py = 0.46, epsilon = 0.10,
 ## your sample size.
 
 epi.ssclus1estb(N.psu = 220, b = c(75,35), Py = 0.46, epsilon = 0.10, 
-   error = "relative", rho = 0.20, nfractional = FALSE, conf.level = 0.90)
+   error = "relative", rho = 0.20, se = 1, sp = 1, nfractional = FALSE, 
+   conf.level = 0.90)
 
 ## A total of 60 villages need to be sampled to meet the specifications 
 ## of this study.

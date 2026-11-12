@@ -61,11 +61,13 @@ epi.ssninfb(treat = 0.85, control = 0.65, delta = 0.10, n = NA,
 
 ## ----message = FALSE----------------------------------------------------------
 epi.ssclus1estb(N.psu = NA, b = 75, Py = 0.46, epsilon = 0.10, 
-   error = "relative", rho = 0.20, nfractional = FALSE, conf.level = 0.95)$n.psu
+   error = "relative", rho = 0.20, se = 1, sp = 1, nfractional = FALSE, 
+   conf.level = 0.95)$n.psu
 
 ## ----message = FALSE----------------------------------------------------------
 epi.ssclus1estb(b = c(75,35), Py = 0.46, epsilon = 0.10, 
-   error = "relative", rho = 0.20, nfractional = FALSE, conf.level = 0.95)$n.psu
+   error = "relative", rho = 0.20, se = 1, sp = 1, nfractional = FALSE, 
+   conf.level = 0.95)$n.psu
 
 ## ----message = FALSE----------------------------------------------------------
 # From first principles:
@@ -74,25 +76,30 @@ n.crude <- epi.sssimpleestb(N = NA, Py = 0.20, epsilon = 0.05 / 0.20,
 n.crude
 
 # A total of 246 individuals (SSUs) need to be enrolled into the study. 
-# Calculate the design effect:
+
+  # Calculate the design effect:
 rho <- 0.02; b <- 20
 D <- rho * (b - 1) + 1; D
+
 # The design effect is 1.38 so our crude sample size estimate needs to be 
 # increased by a factor of 1.38.
 
 n.adj <- ceiling(n.crude * D)
 n.adj
+
 # After accounting for lack of independence in the data a total of 340 
 # individuals (SSUs) need to be enrolled into the study. 
 
 # How many villages (PSUs) are required?
 ceiling(n.adj / b)
+
 # A total of 17 villages need to be sampled to meet the requirements of 
 # the study.
 
 # Do all of the above using epi.ssclus2estb:
 epi.ssclus2estb(N.psu = NA, b = 20, Py = 0.20, epsilon = 0.05 / 0.20, 
-   error = "relative", rho = 0.02, nfractional = FALSE, conf.level = 0.95)
+   error = "relative", rho = 0.02, se = 1, sp = 1, nfractional = FALSE, 
+   conf.level = 0.95)
 
 ## ----message = FALSE----------------------------------------------------------
 n.crude <- epi.sssimpleestb(N = NA, Py = 0.15, epsilon = 0.20,
@@ -108,5 +115,6 @@ n.adj
 # Similar to the example above, we can do all of these calculations 
 # using epi.ssclus2estb:
 epi.ssclus2estb(N.psu = NA, b = 10, Py = 0.15, epsilon = 0.20, 
-   error = "relative", rho = 0.09, nfractional = FALSE, conf.level = 0.95)
+   error = "relative", rho = 0.09, se = 1, sp = 1, nfractional = FALSE, 
+   conf.level = 0.95)
 

@@ -1,3 +1,10 @@
+CHANGES IN epiR VERSION 3.0.1
+SIGNIFICANT USER-VISIBLE CHANGES
+
+    o Ability to account for diagnostic sensitivity and specificity of test method included in functions epi.ssclus1estb and epi.ssclus2estb.
+    [Suggested by Mark Stevenson]
+    
+
 CHANGES IN epiR VERSION 3.0.0
 SIGNIFICANT USER-VISIBLE CHANGES
 

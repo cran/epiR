@@ -11,7 +11,7 @@ Number of clusters to be sampled to estimate a binary outcome using two-stage cl
 
 \usage{
 epi.ssclus2estb(N.psu = NA, b, Py, epsilon, error = "relative", 
-   rho, nfractional = FALSE, conf.level = 0.95)
+   rho, se, sp, nfractional = FALSE, conf.level = 0.95)
 }
 
 \arguments{
@@ -21,6 +21,8 @@ epi.ssclus2estb(N.psu = NA, b, Py, epsilon, error = "relative",
   \item{epsilon}{scalar number, the maximum difference between the estimate and the unknown population value expressed in absolute or relative terms.}
   \item{error}{character string. Options are \code{absolute} for absolute error and \code{relative} for relative error.}
   \item{rho}{scalar number, the intracluster correlation coefficient.}
+  \item{se}{the diagnostic sensitivity of the method used to detect positive outcomes (0 - 1).}
+  \item{sp}{the diagnostic specificity of the method used to detect positive outcomes (0 - 1).}  
   \item{nfractional}{logical, return fractional sample size.}
   \item{conf.level}{scalar, defining the level of confidence in the computed result.}
 }
@@ -65,13 +67,15 @@ Machin D, Campbell MJ, Tan SB, Tan SH (2018). Sample Sizes for Clinical, Laborat
 ## correlation coefficient for this disease to be 0.02. Suppose that we want 
 ## to be 95\% certain that our estimate of the prevalence of disease is 
 ## within 5\% of the true population value and that we intend to sample 20 
-## individuals per cluster. How many clusters should be sampled to meet 
+## individuals per cluster. The diagnostic test we're using has a sensitivity
+## of 0.92 and specificity of 0.96. How many clusters should be sampled to meet 
 ## the requirements of the study?
 
 epi.ssclus2estb(N.psu = NA, b = 20, Py = 0.20, epsilon = 0.05, 
-   error = "absolute", rho = 0.02, nfractional = FALSE, conf.level = 0.95)
+   error = "absolute", rho = 0.02, se = 0.92, sp = 0.96, nfractional = FALSE, 
+   conf.level = 0.95)
 
-## A total of 17 clusters need to be sampled to meet the specifications 
+## A total of 24 clusters need to be sampled to meet the specifications 
 ## of this study. epi.ssclus2estb returns a warning message that the number of 
 ## clusters is less than 25.
 }
