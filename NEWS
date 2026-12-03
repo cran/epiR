@@ -1,3 +1,9 @@
+CHANGES IN epiR VERSION 3.0.2
+SIGNIFICANT USER-VISIBLE CHANGES
+
+    o Bug in rsu.sep.rb() (binomial branch) corrected.
+    [Spotted by Gayoung Lim]
+
 CHANGES IN epiR VERSION 3.0.1
 SIGNIFICANT USER-VISIBLE CHANGES
 
