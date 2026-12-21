@@ -1,5 +1,5 @@
 ---
-title: "Surveillance System Assessment using epiR"
+title: "Surveillance System Design and Assessment using epiR"
 author: "Mark Stevenson and Evan Sergeant"
 date: "`r format(Sys.Date(), '%d %b %Y')`"
 bibliography: content/epiR_surveillance.bib
@@ -16,7 +16,7 @@ output:
 fontfamily: tgpagella
 vignette: >
   %\VignetteEngine{knitr::rmarkdown}
-  %\VignetteIndexEntry{Surveillance System Assessment using epiR (PDF)}
+  %\VignetteIndexEntry{Surveillance System Design and Assessment using epiR (PDF)}
   %\VignetteEncoding{UTF-8}
 ---
 

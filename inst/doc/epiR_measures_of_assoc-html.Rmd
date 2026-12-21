@@ -1,0 +1,20 @@
+---
+title: "Measures of Assocation using epiR"
+author: "Mark Stevenson and Evan Sergeant"
+date: "`r format(Sys.Date(), '%d %b %Y')`"
+bibliography: content/epiR_measures_of_assoc.bib
+nocite: '@*'
+link-citations: yes
+output:
+  bookdown::html_document2:
+    number_sections: false
+    css: styles.css
+    toc: false
+vignette: >
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteIndexEntry{Measures of Assocation using epi (HTML)}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, child='content/epiR_measures_of_assoc.Rmd'}
+```

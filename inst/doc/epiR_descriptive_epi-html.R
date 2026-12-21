@@ -220,22 +220,27 @@ ggplot() +
   theme(axis.text.x = element_text(angle = 90, hjust = 1))
 
 ## ----message = FALSE, warning = FALSE-----------------------------------------
-library(sf); library(spData); library(plyr); library(RColorBrewer); 
-library(sp); library(spatstat)
+library(sf); library(spData); library(plyr); library(RColorBrewer);
+library(sp); library(spatstat); library(ggplot2)
 
-nyage65utm.sf <- st_read(dsn = system.file("shapes/NY8_bna_utm18.gpkg",
-   package = "spData")[1], quiet = TRUE)
+auckland.sf <- sf::st_read(system.file("shapes/auckland.gpkg", package = "spData")[1])
 
-## ----descepi12-fig, warning=FALSE, echo=TRUE, fig.cap = "Map of an area of New York, USA showing for each census tract the percentage of individuals aged greater than 65 years.", out.width = "75%", fig.align = "center"----
-ggplot() + 
-   theme_bw() +
-   geom_sf(data = nyage65utm.sf, aes(fill = PCTAGE65P), colour = "dark grey") + 
-   scale_fill_gradientn(limits = c(0,0.5), colours = brewer.pal(n = 5, "Reds"), 
-      guide = "colourbar") +
-   scale_x_continuous(name = "Longitude") +
-   scale_y_continuous(name = "Latitude") +
-   labs(fill = "Age >65 years") +
-   theme(legend.position = "bottom", legend.key.width = unit(1.0, "cm"))
+# Child (0 to 5 years) mortality, 1977 to 1985, expressed as the number of deaths per 1000 person-years at risk:
+auckland.sf$mort77_85 <- (auckland.sf$M77_85 / (auckland.sf$Und5_81 * 9)) * 1000
+
+st_crs(auckland.sf) <- NA
+
+## ----descepi12-fig, warning=FALSE, echo=TRUE, fig.cap = "Map of Auckland, New Zealand showing, for each census area unit, the number of deaths for thos 0 to years of age oper 1000 person-years at risk.", out.width = "75%", fig.align = "center"----
+ggplot() +
+  theme_bw() +
+  geom_sf(data = auckland.sf, aes(fill = mort77_85), colour = "dark grey") +
+  scale_fill_gradientn(limits = c(0,20), colours = brewer.pal(n = 5, "Reds"),
+     guide = "colourbar") +
+  coord_sf() +
+  scale_x_continuous(name = "Easting") +
+  scale_y_continuous(name = "Northing") +
+  labs(fill = "Child mortality") +
+  theme(legend.position = "bottom", legend.key.width = unit(1.0, "cm"))
 
 ## ----message = FALSE----------------------------------------------------------
 data(chorley)

@@ -28,7 +28,7 @@ How do I work out the true prevalence of disease based on results from an imperf
 
 How do I calculate an odds ratio and incidence risk ratio on the basis of data presented in a 2 times 2 table? See \code{\link{epi.2by2}}.
 
-How do I calculate a confidence interval for an incidence risk estimate? See \code{\link{epi.conf}}.
+How do I calculate a confidence interval for an incidence risk estimate? See \code{\link{epi.conf}}.     
 
 I've collected samples from a population and have tested them --- all returning a negative result. What is the maximum prevalence of disease in this population if disease is actually present? See \code{\link{rsu.pstar}}.
 
@@ -81,6 +81,7 @@ The functions in \pkg{epiR} can be categorised into two main groups: tools for e
 
 \tabular{ll}{
     \code{\link{epi.betabuster}}         \tab An R version of Wes Johnson and Chun-Lung Su's Betabuster. \cr
+    \code{\link{epi.betapertbuster}}     \tab Fit a scaled beta PERT distribution from elicited quantiles. \cr
     \code{\link{epi.blcm.paras}}         \tab Number of parameters to be inferred and number of informative priors for a BLCA. \cr
     \code{\link{epi.fpos}}               \tab Calculate the expected number of false positive and false negative test results. \cr
     \code{\link{epi.herdtest}}           \tab Estimate the characteristics of diagnostic tests applied at the herd (group) level. \cr
@@ -88,6 +89,7 @@ The functions in \pkg{epiR} can be categorised into two main groups: tools for e
     \code{\link{epi.nomogram}}           \tab Compute the post-test probability of disease given characteristics of a diagnostic test. \cr
     \code{\link{epi.pooled}}             \tab Estimate herd test characteristics when samples are pooled. \cr
     \code{\link{epi.prev}}               \tab Compute the true prevalence of a disease in a population on the basis of an imperfect test. \cr
+    \code{\link{epi.tcovar}}             \tab Minimum and maximum covariance between two diagnostic test results. \cr
     \code{\link{epi.tests}}              \tab Sensitivity, specificity and predictive value of a diagnostic test. \cr
   }
 }

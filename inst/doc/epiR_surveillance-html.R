@@ -25,7 +25,7 @@ hkey.df <- data.frame(col_keys = c("sampling","outcome","detail","fun"),
   h1 = c("Sampling","Outcome","Detail","Function"), stringsAsFactors = FALSE)
 
 # Create table:
-caption.t <- "Table 1: Functions in epiR to estimate sample size using representative population sampling data."
+caption.t <- "Functions in epiR to estimate sample size using representative population sampling data."
 border_h = fp_border(color = "black", width = 1)
 
 ft <- flextable(tab.df01) %>%
@@ -87,7 +87,7 @@ hkey.df <- data.frame(col_keys = c("sampling","outcome","detail","fun"),
   h1 = c("Sampling","Outcome","Detail","Function"), stringsAsFactors = FALSE)
 
 # Create table:
-caption.t <- "Table 2: Functions in epiR to estimate surveillance system sensitivity (SSSe) using representative population sampling data."
+caption.t <- "Functions in epiR to estimate surveillance system sensitivity (SSSe) using representative population sampling data."
 border_h = fp_border(color = "black", width = 1)
 
 ft <- flextable(tab.df02) %>%
@@ -136,7 +136,7 @@ hkey.df <- data.frame(col_keys = c("sampling","outcome","detail","fun"),
   h1 = c("Sampling","Outcome","Detail","Function"), stringsAsFactors = FALSE)
 
 # Create table:
-caption.t <- "Table 3: Functions in epiR to estimate the probability of disease freedom using representative population sampling data."
+caption.t <- "Functions in epiR to estimate the probability of disease freedom using representative population sampling data."
 border_h = fp_border(color = "black", width = 1)
 
 ft <- flextable(tab.df03) %>%
@@ -197,7 +197,7 @@ hkey.df <- data.frame(col_keys = c("sampling","outcome","detail","fun"),
   h1 = c("Sampling","Outcome","Detail","Function"), stringsAsFactors = FALSE)
 
 # Create table:
-caption.t <- "Table 4: Functions in epiR to estimate sample size using risk based sampling data."
+caption.t <- "Functions in epiR to estimate sample size using risk based sampling data."
 border_h = fp_border(color = "black", width = 1)
 
 ft <- flextable(tab.df04) %>%
@@ -278,7 +278,7 @@ hkey.df <- data.frame(col_keys = c("sampling","outcome","detail","fun"),
   h1 = c("Sampling","Outcome","Detail","Function"), stringsAsFactors = FALSE)
 
 # Create table:
-caption.t <- "Table 5: Functions in epiR to estimate surveillance system sensitivity using risk based sampling data."
+caption.t <- "Functions in epiR to estimate surveillance system sensitivity using risk based sampling data."
 border_h = fp_border(color = "black", width = 1)
 
 ft <- flextable(tab.df05) %>%
@@ -382,4 +382,163 @@ rsu.sep(N = 193000, n = 7764, pstar = 10 / 100000, se.u = 0.85)
 
 ## ----message = FALSE----------------------------------------------------------
 rsu.sssep.rs(N = 193000, pstar = 10 / 100000, se.p = 0.95, se.u = 0.85)
+
+## ----message = FALSE----------------------------------------------------------
+# Se and Sp of RBPT:
+rbpt.se500 <- 0.950; rbpt.sp500 <- 0.900
+rbpt.se025 <- 0.900; rbpt.sp025 <- 0.750
+rbpt.se975 <- 0.990; rbpt.sp975 <- 0.950  
+  
+# Se and Sp of the Brucella abortus I-ELISA:
+elisa.se500 <- 0.931; elisa.sp500 <- 0.999
+elisa.se025 <- 0.889; elisa.sp025 <- 0.994
+elisa.se975 <- 0.960; elisa.sp975 <- 1.000
+
+# Matrices defining sensitivity and specificity for the two diagnostic tests and 
+# covariance between RBPT and I-ELISA test results for disease positive and 
+# disease negative individuals:
+se <- matrix(c(rbpt.se500, elisa.se500), ncol = 1, byrow = TRUE); se
+sp <- matrix(c(rbpt.sp500, elisa.sp500), ncol = 1, byrow = TRUE); sp
+tcovar <- epi.tcovar(se1 = rbpt.se500, se2 = elisa.se500, sp1 = rbpt.sp500, 
+   sp2 = elisa.sp500, f.pos = 0.5, f.neg = 0.5, scale = "max")
+
+# Lower bound of sensitivity and specificity estimates. Use these for a 
+# sensitivity analysis.
+# se <- matrix(c(rbpt.se025, elisa.se025), ncol = 1, byrow = TRUE)
+# sp <- matrix(c(rbpt.sp025, elisa.sp025), ncol = 1, byrow = TRUE)
+# tcovar.025 <- epi.tcovar(se1 = rbpt.se025, se2 = elisa.se025, 
+#   sp1 = rbpt.sp025, sp2 = elisa.sp025, f.pos = 0.5, f.neg = 0.5, 
+#   scale = "max")
+
+# Upper bound of sensitivity and specificity estimates. Use these for a 
+# sensitivity analysis.
+# se <- matrix(c(rbpt.se975, elisa.se975), ncol = 1, byrow = TRUE)
+# sp <- matrix(c(rbpt.sp975, elisa.sp975), ncol = 1, byrow = TRUE)
+# tcovar.975 <- epi.tcovar(se1 = rbpt.se975, se2 = elisa.se975, 
+#   sp1 = rbpt.sp975, sp2 = elisa.sp975, f.pos = 0.5, f.neg = 0.5, 
+#   scale = "max")
+
+test.perf <- rsu.dxtest(se = se, sp = sp, covar.pos = tcovar$pos$covar, 
+   covar.neg = tcovar$neg$covar, tconf.int = 0.95, method = "exact", 
+   interpretation = "series", conf.int = 0.95, nsim = 999)  
+test.perf
+
+test.se <- test.perf$dependent$est[test.perf$dependent$test == "se"]
+test.sp <- test.perf$dependent$est[test.perf$dependent$test == "sp"]
+
+# Assume that for B. abortus positive herds the within herd prevalence is 
+# relatively high at 0.15:
+whprev <- 0.15
+
+# Vector of typical herd sizes:
+hsize <- c(5,10,50,100)
+
+# Generate a data frame to return the number of animals to sample and the 
+# expected HSe and HSp for each herd:
+rval.df <- data.frame(hsize = hsize, D = NA, n = NA, HSe = NA, HSp = NA)
+rval.df
+
+# What is the expected number of disease positive cattle for each herd of a 
+# given size, based on whprev:
+rval.df$D <- pmax(1, ceiling(whprev * rval.df$hsize - 1e-8)); rval.df$D
+
+# Number of animals to sample per herd to return a HSe of at least 0.95:
+rval.df$n <- mapply(function(N){
+  for (n in seq_len(N)){
+    HSe <- epi.herdtest(se = test.se, sp = test.sp, P = whprev, N = N, n = n, 
+       k = 1)$herd$HSe
+    if (HSe >= 0.95) return(as.numeric(n))
+  }
+  as.numeric(N)
+}, rval.df$hsize)
+
+# Herd sensitivity for the specified number of animals sampled:
+rval.df$HSe <- mapply(function(N, n){
+  if (is.na(n)) return(NA_real_)
+  epi.herdtest(se = test.se, sp = test.sp, P = whprev, N = N, n = n, 
+     k = 1)$herd$HSe
+}, rval.df$hsize, rval.df$n)
+rval.df
+
+# Function rsu.sep.rsfreecalc returns the same result for herd sensitivity, HSe: 
+N <- rval.df$hsize[rval.df$hsize == 100]
+n <- rval.df$n[rval.df$hsize == 100]
+rsu.sep.rsfreecalc(N = N, n = n, c = 1, pstar = whprev, se.u = test.se, 
+   sp.u = test.sp)
+
+# Herd specificity for the specified number of animals sampled:
+rval.df$HSp <- mapply(function(N, n){
+  if (is.na(n)) return(NA_real_)
+  epi.herdtest(se = test.se, sp = test.sp, P = whprev, N = N, n = n, 
+     k = 1)$herd$HSp
+}, rval.df$hsize, rval.df$n)
+rval.df
+
+# Function rsu.spp.rs returns a similar (but not exactly the same) result for 
+# herd specificity, HSp:
+N <- rval.df$hsize[rval.df$hsize == 100]
+n <- rval.df$n[rval.df$hsize == 100]
+rsu.spp.rs(N = N, n = n, c = 1, sp.u = test.sp)
+
+# Use function epi.herdtest if you believe that each test succeeds or fails 
+# independently, both for diseased and healthy animals. Use function rsu.spp.rs 
+# if you have good reason to think that false positives are a fixed property of 
+# particular animals.
+
+# Set the summary estimate of HSe weighted by the proportion of herds of each 
+# size in the population:
+rval.df$hprop <- c(0.45,0.30,0.20,0.05); sum(rval.df$hprop)
+
+hse.pop <- sum(rval.df$hprop * rval.df$HSe); hse.pop
+# Herd sensitivity is 0.9405642.
+
+hsp.pop <- sum(rval.df$hprop * rval.df$HSp); hsp.pop
+# Herd specificity is 0.9949004.
+
+## ----message = FALSE----------------------------------------------------------
+# Between herd prevalence:
+bhprev <- 0.5
+
+# Calculate the number of herds to be sampled and tested. The total number of 
+# herds is unknown so set N = NA:
+nherd.test <- epi.sssimpleestb(N = NA, Py = bhprev, epsilon = 0.05, 
+   error = "absolute", se = hse.pop, sp = hsp.pop, nfractional = FALSE, 
+   conf.level = 0.95)
+nherd.test
+
+## ----message = FALSE----------------------------------------------------------
+# A total of 438 herds will be sampled. Estimate the number of tested herds in 
+# the 5, 10, 50 and 100 herd size categories:
+
+rval.df$ntherd <- round(rval.df$hprop * nherd.test, digits = 0)
+rval.df
+
+# Estimated number of RBPT (screening) tests:
+rval.df$nRBPT <- rval.df$ntherd * rval.df$n
+
+# The number of I-ELISA (confirmatory) tests equals the number of animals that 
+# screen positive. Because the result of the RBPT decides who gets confirmed, 
+# the covariance between the tests does not change the number of confirmatory 
+# tests. It only changes how many of them come back positive.
+
+# What is the probability that an infected animal screens positive:
+spos.infp <- whprev * se[1] + (1 - whprev) * (1 - sp[1])
+
+# What is the probability that a non-infected animal screens positive:
+spos.infn <- 1 - sp[1]
+
+# Probability of screening positive:
+spos <- bhprev * spos.infp + (1 - bhprev) * spos.infn
+
+rval.df$nELISA <- ceiling(rval.df$nRBPT * spos)
+rval.df
+
+# Estimates of the total number of RBPT and I-ELISA tests:
+sum(rval.df$nRBPT)
+sum(rval.df$nELISA)
+
+# It would be wise to increase our sample size estimates by 10 to 15% to account 
+# for loses during sampling, transport and processing:
+ceiling(sum(rval.df$nRBPT) * c(1.10, 1.15))
+ceiling(sum(rval.df$nELISA) * c(1.10, 1.15))
 

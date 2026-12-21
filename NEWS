@@ -1,8 +1,28 @@
+CHANGES IN epiR VERSION 3.0.3
+SIGNIFICANT USER-VISIBLE CHANGES
+
+    o New function epi.tcovar --- Minimum and maximum covariance between two diagnostic test results.
+    [Contributed by Mark Stevenson]
+
+    o New function epi.betapertbuster --- Fit a scaled beta PERT distribution from elicited quantiles.
+    [Contributed by Simon Firestone and Ayesha Salgadu]
+
+    o Additional example --- estimating the prevalence of Brucella abortus positive cattle herds --- included in the surveillance vignette.
+    [Suggested by Tshering Choden]
+
+    o Correction of ambiguous statements in each of the vignettes.
+    [Suggested by Mark Stevenson]
+
+    o epi.herdtest function and documentation revised.
+    [Spotted by Mark Stevenson]
+
+
 CHANGES IN epiR VERSION 3.0.2
 SIGNIFICANT USER-VISIBLE CHANGES
 
     o Bug in rsu.sep.rb() (binomial branch) corrected.
     [Spotted by Gayoung Lim]
+
 
 CHANGES IN epiR VERSION 3.0.1
 SIGNIFICANT USER-VISIBLE CHANGES
@@ -20,12 +40,14 @@ SIGNIFICANT USER-VISIBLE CHANGES
     o Bug in epi.sscc sample size calculation when nfractional = TRUE and method = "matched" corrected. Function documentation updated.
     [Spotted by Yijie Zhang]
 
+
 CHANGES IN epiR VERSION 2.0.99
 SIGNIFICANT USER-VISIBLE CHANGES
 
     o New function epi.iref calculates diagnostic sensitivity and specificity using an imperfect reference test.
     [Suggested by Ahmad Rabiee]
     
+
 
 CHANGES IN epiR VERSION 2.0.99
 SIGNIFICANT USER-VISIBLE CHANGES

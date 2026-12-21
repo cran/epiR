@@ -9,16 +9,21 @@ options(tibble.print_min = 4L, tibble.print_max = 4L)
 flextable::set_flextable_defaults(fonts_ignore = TRUE)
 ```
 
-Epidemiology is the study of the occurrence and distribution of health-related events, states, and processes in specified populations, including the study of the determinants influencing such processes, and the application of this knowledge to control relevant
-health problems [@cdc:2006;@porta:2014].
+## Introduction {#sec-introduction}
 
-This vignette provides instruction on the use of R and `epiR` for descriptive epidemiological analyses, that is, to describe how the frequency of disease varies by individual, place and time.
+Epidemiology is the study of the occurrence and distribution of health-related events, states, and processes in specified populations, including the study of the determinants influencing such processes, and the application of this knowledge to control relevant health problems [@cdc:2006;@porta:2014].
+
+This vignette provides instruction on the use of R and `epiR` for descriptive epidemiological analyses, that is, to describe how the frequency of disease varies by individual, place, and time.
 
 ## Individual {#sec-individual}
 
-The frequency of disease can be reported in terms of either **prevalence** or **incidence**.
+The frequency of disease can be quantified in terms of either **prevalence** or **incidence**.
 
-Two types of prevalence are reported in the literature: (1) **point prevalence** equals the proportion of a population in a diseased state at a single point in time; (2) **period prevalence** equals the proportion of a population with a given disease or condition over a specific period of time (i.e., the number of existing cases at the start of a follow-up period plus the number of incident cases that occur during the follow-up period).
+Two types of prevalence are reported in the literature: 
+
+**Point prevalence** equals the proportion of a population in a diseased state at a single point in time.
+
+**Period prevalence** equals the proportion of a population with a given disease or condition over a specific period of time (i.e., the number of existing cases at the start of a follow-up period plus the number of incident cases that occur during the follow-up period).
 
 Incidence provides a measure of how frequently susceptible individuals become disease cases as they are observed over time. An incident case occurs when an individual changes from being susceptible to being diseased. The count of incident cases is the number of such events that occur in a population over a defined follow-up period. There are two ways to express incidence:
 
@@ -52,7 +57,7 @@ epi.conf(tmp, ctype = "inc.rate", method = "exact", N = 1000, design = 1,
 
 The incidence rate of cancer in this population was 6.2 (95% CI 5.2 to 7.3) cases per 1000 person-years at risk.
 
-We now want to compare the frequency of disease across several populations. An effective way to do this is to use a ranked error bar plot. With a ranked error bar plot the points represent the point estimate of the measure of disease frequency and the error bars indicate the 95% confidence interval around each estimate. With a ranked error bar plot the disease frequency estimates are plotted from lowest to highest. Generate some data:
+We now want to compare the frequency of disease across several populations. An effective way to do this is to use a ranked error bar plot. With a ranked error bar plot the disease frequency estimates are plotted from lowest to highest. Points represent the point estimate of the measure of disease frequency and the error bars indicate the 95% confidence interval around each estimate. Generate some data:
 
 ```{r}
 ncas <- c(347,444,145,156,56,618,203,113,10,30,663,447,213,52,256,216,745,97,
@@ -303,7 +308,7 @@ ggplot() +
   theme(axis.text.x = element_text(angle = 90, hjust = 1))
 ```
 
-Finally, we might want to superimpose a line representing the rolling average of case numbers (Figure 11). Calculate the 5-day rolling mean use the `rollmean` function in the contributed `zoo` package:
+Finally, we might want to superimpose a line representing the rolling average of case numbers (Figure 11). Calculate the 5-day rolling mean use the `rollmean` function from the contributed `zoo` package:
 
 ```{r descepi11-fig, warning=FALSE, echo=TRUE, fig.cap = "Frequency histogram showing counts of incident cases of disease as a function of calendar date, 24 February 2024 to 20 July 2024. Superimposed on this plot is the 5-day rolling mean number of cases per day.", out.width = "80%", fig.align = "center"}
 dat.df$rncas <- rollmean(x = dat.df$ncas, k = 5, fill = NA)
@@ -323,41 +328,46 @@ ggplot() +
 
 ## Place {#sec-place}
 
-Two types of maps are often used when describing patterns of disease by place:
+Two types of maps are used when describing patterns of disease by place:
 
-1.  Choropleth maps. Choropleth mapping involves producing a summary statistic of the outcome of interest (e.g., count of disease events, prevalence, incidence) for each component area within a study region. A map is created by 'filling' (i.e. colouring) each component area with colour, providing an indication of the magnitude of the variable of interest and how it varies geographically.
+1.  Choropleth maps. Choropleth mapping involves producing a summary statistic of the outcome of interest (e.g., count of disease events, prevalence, incidence) for each component area within a study region. A map is created by 'filling' (i.e., colouring) each component area with colour, providing an indication of the magnitude of the variable of interest.
 
 2.  Point maps.
 
 **Choropleth maps**
 
-For illustration we make a choropleth map of the percentage of individuals aged greater than 65 years in an area of New York, USA. These data are taken from the data sets supporting @waller_gotway:2004. In the code that follows `ny` refers to New York, `age65` refers to individuals aged greater than 65 years and `utm` refers to the spatial projection of the `sf` object (Universal Transverse Mercator). The object name suffix `.sf` reminds you that this is a simple features (spatial) object.
+Here we plot a choropleth map of child (0 to 5 years) mortality in the greater Auckland area of New Zealand for the period 1977 to 1981. These data are taken from the data sets supporting @bailey_gatrell:1995 based on @marshall:1991. Mortality in those under 5 years of age is expressed as the number of deaths per 1000 person-years at risk. In high income countries under-5 mortality rate is typically 3 to 6 per 1000 person years.
 
 ```{r message = FALSE, warning = FALSE}
-library(sf); library(spData); library(plyr); library(RColorBrewer); 
-library(sp); library(spatstat)
+library(sf); library(spData); library(plyr); library(RColorBrewer);
+library(sp); library(spatstat); library(ggplot2)
 
-nyage65utm.sf <- st_read(dsn = system.file("shapes/NY8_bna_utm18.gpkg",
-   package = "spData")[1], quiet = TRUE)
+auckland.sf <- sf::st_read(system.file("shapes/auckland.gpkg", package = "spData")[1])
+
+# Child (0 to 5 years) mortality, 1977 to 1985, expressed as the number of deaths per 1000 person-years at risk:
+auckland.sf$mort77_85 <- (auckland.sf$M77_85 / (auckland.sf$Und5_81 * 9)) * 1000
+
+st_crs(auckland.sf) <- NA
 ```
 
-The `nyage65utm.sf` simple features object lists for each census tract the percentage of individuals aged greater than 65 years. Here we make a choropleth map and position the legend at the bottom of the plot and control the width of the legend using `legend.key.width` in the `theme` argument (Figure 12):
+Here we make a choropleth map and position the legend at the bottom of the plot and control the width of the legend using `legend.key.width` in the `theme` argument (Figure 12):
 
-```{r descepi12-fig, warning=FALSE, echo=TRUE, fig.cap = "Map of an area of New York, USA showing for each census tract the percentage of individuals aged greater than 65 years.", out.width = "75%", fig.align = "center"}
-ggplot() + 
-   theme_bw() +
-   geom_sf(data = nyage65utm.sf, aes(fill = PCTAGE65P), colour = "dark grey") + 
-   scale_fill_gradientn(limits = c(0,0.5), colours = brewer.pal(n = 5, "Reds"), 
-      guide = "colourbar") +
-   scale_x_continuous(name = "Longitude") +
-   scale_y_continuous(name = "Latitude") +
-   labs(fill = "Age >65 years") +
-   theme(legend.position = "bottom", legend.key.width = unit(1.0, "cm"))
+```{r descepi12-fig, warning=FALSE, echo=TRUE, fig.cap = "Map of Auckland, New Zealand showing, for each census area unit, the number of deaths for thos 0 to years of age oper 1000 person-years at risk.", out.width = "75%", fig.align = "center"}
+ggplot() +
+  theme_bw() +
+  geom_sf(data = auckland.sf, aes(fill = mort77_85), colour = "dark grey") +
+  scale_fill_gradientn(limits = c(0,20), colours = brewer.pal(n = 5, "Reds"),
+     guide = "colourbar") +
+  coord_sf() +
+  scale_x_continuous(name = "Easting") +
+  scale_y_continuous(name = "Northing") +
+  labs(fill = "Child mortality") +
+  theme(legend.position = "bottom", legend.key.width = unit(1.0, "cm"))
 ```
 
 **Point maps**
 
-Between 1972 and 1980 an industrial waste incinerator operated at a site about 2 kilometres southwest of the town of Coppull in Lancashire, England. Addressing community concerns that there were greater than expected numbers of laryngeal cancer cases in close proximity to the incinerator @diggle:1990 conducted a study investigating risks for laryngeal cancer, using recorded cases of lung cancer as controls. The study area is 20 km $\times$ 20 km in size and includes location of residence of patients diagnosed with each cancer type from 1974 to 1983.
+Between 1972 and 1980 an industrial waste incinerator operated at a site about 2 kilometres southwest of the town of Coppull in Lancashire, England. Addressing community concerns that there were greater than expected numbers of laryngeal cancer cases in close proximity to the incinerator @diggle:1990 conducted a study investigating risks for laryngeal cancer, using recorded cases of lung cancer as controls. The study area is 20 km $\times$ 20 km in size and includes the location of residence of patients diagnosed with each cancer type from 1974 to 1983.
 
 Load the `chorley` data set from the `spatstat` package. The point locations in this data are projected using the British National Grid coordinate reference system (EPSG code 27700). Create an observation window for the data as `coppull.ow` and a `ppp` object for plotting:
 

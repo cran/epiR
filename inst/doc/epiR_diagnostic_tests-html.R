@@ -191,9 +191,8 @@ epi.ssdetect(N = 2500, pstar = 0.01, se = 0.96, sp = 0.92,
    se.psu = 0.95, ss.se = 0.95)
 
 ## ----message = FALSE----------------------------------------------------------
-rsu.sssep.rsfreecalc(N = 584, pstar = 0.05, mse.p = 0.95, msp.p = 0.95, 
-   se.u = 0.514, sp.u = 0.993, method = "hypergeometric", 
-   max.ss = 32000)$summary
+rsu.sep.rsfreecalc(N = 584, n = 120, c = 1, pstar = 0.05, se.u = 0.514, sp.u = 0.993)
+   
 
 ## ----message = FALSE----------------------------------------------------------
 rsu.sep.rsfreecalc(N = 584, n = 584, c = 11, pstar = 0.05, se.u = 0.514, sp.u = 0.993)

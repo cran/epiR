@@ -127,6 +127,10 @@ Covariance for the disease negative group: \code{covar.neg = p000 - sp[1] * sp[2
 The covariance for the disease positive group is small. The covariance for the disease negative group is negligible.
 }
 
+\seealso{
+\code{\link{epi.tcovar}}
+}
+
 
 \examples{
 ## EXAMPLE 1:

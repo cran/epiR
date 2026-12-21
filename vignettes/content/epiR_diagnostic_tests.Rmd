@@ -33,15 +33,17 @@ knitr::knit_hooks$set(
 )
 ```
 
+## Introduction
+
 A test is defined as any process or device designed to detect (or quantify) a sign, substance, tissue change, or body response in a patient. Tests include:
 
-* Routine physical examinations. 
 * Questions posed to a patient (or the owner of a patient) during history taking. 
 * Symptoms or clinical signs. 
+* Routine physical examinations. 
 * Laboratory findings --- haematology, serology, biochemistry, histopathology. 
 * Post mortem findings. 
 
-If tests are to be used for decision making context, test selection should be based on its ability to alter your assessment of the probability that a disease does or does not exist. Diagnostic tests can be categorised by what they measure or detect:
+Diagnostic tests can be categorised by what they measure or detect:
 
 * A physiological or production parameter (e.g., white blood cell count or daily milk volume). 
 * The infectious agent, its antigens or nucleic acid. 
@@ -60,7 +62,7 @@ The two key requirements of a diagnostic test are: (1) to identify diseased indi
 
 ### Sensitivity and specificity
 
-Once samples are tested using a gold standard and the test to be evaluated, a 2 $\times$ 2 table can be constructed, allowing test performance to be quantified. The usual format is shown in Table 1.
+Once samples are tested using a gold standard and the test to be evaluated a 2 $\times$ 2 table can be constructed, allowing test performance to be quantified. The usual format is shown in Table 1.
 
 ```{r tab-twobytwo, echo = FALSE}
 twobytwo.df <- data.frame("exp" = c("Test+","Test-","Total"), "dpos" = c("a","c","a + c"), "dneg" = c("b","d","b + d"), "total" = c("a + b","c + d","a + b + c + d"))
@@ -88,13 +90,13 @@ ft <- flextable(twobytwo.df) %>%
   set_caption(caption = caption.t)
 ft
 ```
-The **sensitivity** of a test is defined as the proportion of individuals with disease that test positive $p_{[T+|D+]}$. A highly sensitive test will rarely misclassify individuals with disease. Using the notation from Table 1, the formula to calculate diagnostic sensitivity is:
+The **sensitivity** of a test is defined as the proportion of individuals with disease that test positive $p_{[T+|D+]}$. A highly sensitive test will rarely misclassify individuals with disease. Using the notation from Table 1 the formula to calculate diagnostic sensitivity is:
 
 \begin{align*}
 \text{Sensitivity} = \frac{a}{(a + c)}\\
 \end{align*}
 
-The **specificity** of a test is defined as the proportion of individuals without disease that test negative $p_{[T-|D-]}$. A highly specific test will rarely misclassify individuals that are not diseased. Using the notation from Table 1, the formula to calculate diagnostic specificity is:
+The **specificity** of a test is defined as the proportion of individuals without disease that test negative $p_{[T-|D-]}$. A highly specific test will rarely misclassify individuals that are not diseased. Using the notation from Table 1 the formula to calculate diagnostic specificity is:
 
 \begin{align*}
 \text{Specificity} = \frac{d}{(b + d)}\\
@@ -102,17 +104,17 @@ The **specificity** of a test is defined as the proportion of individuals withou
 
 Sensitivity and specificity are inversely related and, in the case of test results measured on a continuous scale, they can be varied by changing the cut-off value. In doing so, an increase in sensitivity will often result in a decrease in specificity, and *vice versa*. 
 
-The optimum cut-off level depends on what you're trying to achieve. If the primary objective is to find diseased individuals (i.e., to minimise the number of false negatives and accept a limited number of false positives) a test with a high sensitivity is required. If the objective is to make sure that every test positive is `truly' diseased (i.e., minimise the number of false positives and accept a limited number of false negatives) the diagnostic test should have a high specificity.
+The optimum cut-off level depends on what you're trying to achieve. If your primary objective is to find diseased individuals (i.e., to minimise the number of false negatives and accept a limited number of false positives) a test with a high sensitivity is required. If your objective is to make sure that every test positive is `truly' diseased (i.e., minimise the number of false positives and accept a limited number of false negatives) the diagnostic test should have a high specificity.
 
 ### Positive and negative predictive values
 
-The **positive predictive value** is the proportion of individuals with a positive test that actually have the disease $p_{[D+|T+]}$. Using the notation from Table 1, the formula to calculate positive predictive value is:
+The **positive predictive value** is the proportion of individuals with a positive test that actually have the disease $p_{[D+|T+]}$. Using the notation from Table 1 the formula to calculate positive predictive value is:
 
 \begin{align*}
 \text{Positive predictive value} = \frac{a}{(a + b)}\\
 \end{align*}
 
-The **negative predictive value** is the proportion of individuals with a negative test that do not have the disease $p_{[D-|T-]}$. Using the notation from Table 1, the formula to calculate negative predictive value is:
+The **negative predictive value** is the proportion of individuals with a negative test that do not have the disease $p_{[D-|T-]}$. Using the notation from Table 1 the formula to calculate negative predictive value is:
 
 \begin{align*}
 \text{Negative predictive value} = \frac{d}{(c + d)}\\
@@ -140,14 +142,14 @@ Test sensitivity is 0.90 (95% CI 0.88 to 0.92). Test specificity is 0.76 (95% CI
 
 ## Interpretation of diagnostic tests in series and parallel
 
-Clinicians often request multiple tests to increase their confidence that a patient has a particular diagnosis. When multiple tests are performed and all are positive, the interpretation is straightforward: the probability of disease being present is relatively high. It is far more likely however, that some of the tests return a positive result and others will be negative. We can deal with this problem by interpreting test results in either parallel or series.
+Clinicians often request multiple tests to increase their confidence that a patient has a particular diagnosis. When multiple tests are performed and all are positive, the interpretation is straightforward: the probability of disease being present is relatively high. It is far more likely however, that some of the tests return a positive result and others will be negative. We can deal with this problem by interpreting test results in either series or parallel.
+
+### Series interpretation
+Series interpretation of diagnostic test results means that when multiple tests are performed an individual is declared positive if *all* tests return a positive result. Interpreting test results in series increases diagnostic specificity. Your criteria to declare a patient disease positive is high which means that there's a high probability that a test positive individual will be disease positive (i.e., the positive predictive value will be high). The trade off is that sensitivity is reduced.
 
 ### Parallel interpretation
 
 Parallel interpretation of diagnostic test results means that when multiple tests are performed an individual is declared positive if *at least one* of the tests returns a positive result. Interpreting test results in parallel increases diagnostic sensitivity --- your criteria to declare a patient as disease positive is low which means the suite of tests will detect a large proportion of individuals with disease. The trade off is that specificity and positive predictive value will be lowered.
-
-### Series interpretation
-Series interpretation of diagnostic test results means that when multiple tests are performed an individual is declared positive if *all* tests return a positive result. Interpreting test results in series increases diagnostic specificity. Your criteria to declare a patient disease positive is high which means that there's a high probability that a test positive individual will be disease positive (i.e., the positive predictive value will be high). The trade off is that sensitivity is reduced.
 
 ### Increasing the predictive value of a positive test
 One way to increase the predictive value of a positive test is to use the test in a population where the prevalence of disease is relatively high. So, in a screening program designed to identify disease positive individuals we might target testing efforts towards those that are likely to have the disease in question (e.g., individuals of a certain age).
@@ -156,7 +158,7 @@ A second way to increase the positive predictive value is to use a more specific
 
 A third, and very common, way to increase positive predictive value is to use more than one test and interpret the results in series. Series interpretation: (1) increases the specificity of the test procedure (reducing the risk of false positives); and (2) reduces diagnostic sensitivity (there will be more cases of disease missed).
 
-If tests are going to be applied in series, it makes sense to first test all individuals with the test that is less expensive and/or more rapid. Once results for the first test are returned all of the test positives receive the second test. This method is called sequential testing. It provides the same results as simultaneous testing, but at a lower cost because only those that are positive to the first test are followed-up with the second test.
+If tests are going to be applied in series, it makes sense to first test all individuals with the test that is less expensive and/or more rapid. Once results for the first test are returned all of the test positives receive the second test. This method is called **sequential testing**. It provides the same results as simultaneous testing, but at a lower cost because only those that are positive to the first test are followed-up with the second test.
 
 *EXAMPLE 2*
 
@@ -278,13 +280,13 @@ epi.prev(pos = 26, tested = 200, se = 0.30, sp = 0.96, method = "wilson",
    units = 1, conf.level = 0.95)
 ```
 
-The estimated true prevalence of MAP infection in this herd is 35 (95% CI 19 to 55) cases per 100 animals at risk --- substantially higher than the apparent prevalence estimatefsu. Importantly, the analyses show that of the 26 MAP ELISA test positive cows 5 (95% CI 1 to 10) were expected to be false positives and of the 174 MAP ELISA negative cows 48 (95% CI 37 to 61) were expected to be false negatives.
+The estimated true prevalence of MAP infection in this herd is 35 (95% CI 19 to 55) cases per 100 animals at risk --- substantially higher than the apparent prevalence estimate. Importantly, the analyses show that of the 26 MAP ELISA test positive cows 5 (95% CI 1 to 10) were expected to be false positives and of the 174 MAP ELISA negative cows 48 (95% CI 37 to 61) were expected to be false negatives.
 
 *EXAMPLE 4*
 
 *Cysticercus bovis* is the intermediate (larval) stage of *Taenia saginata*, the human beef tapeworm. Cattle become infected with *Cysticercus bovis* by ingesting materials contaminated with tapeworm eggs originating from human faeces. Humans, the definitive host, become infected via consumption of raw or undercooked beef. In humans, adult tapeworms range from 5 mm to 15 mm in length and whilst infection may occasionally be associated with diarrhoea or abdominal pain it is usually asymptomatic.
 
-A new PCR for *C. bovis* has been developed and you have been asked to use the new test to estimate the prevalence of infection in a herd that has had a history of *C. bovis* detections at the abbatoir.
+A new PCR for *C. bovis* has been developed for cattle and you have been asked to use the new test to estimate the prevalence of infection in a herd that has had a history of *C. bovis* detections at the abbatoir.
 
 One hundred and twenty five animals are tested using the new PCR and 50 return a positive test result. Assuming the diagnostic sensitivity of the test is 0.50 and the diagnostic specificity is 0.95, what is the apparent prevalence and true prevalence of *C. bovis* in this herd?
 
@@ -293,7 +295,7 @@ epi.prev(pos = 50, tested = 125, se = 0.50, sp = 0.95, method = "wilson",
    units = 1, conf.level = 0.95)
 ```
 
-The apparent prevalence of *C. bovis* in this herd is 40 (95% CI 32 to 49) cases per 100 cows at risk. The true prevalence of *C. bovis* is 78 (95% CI 60 to 97) cases per 100 animals at risk. The true prevalence is greater than the apparent prevalence because the diagnostic sensitivity of the test is relatively low.
+The apparent prevalence of *C. bovis* in this herd is 40 (95% CI 32 to 49) cases per 100 cows at risk. The true prevalence of *C. bovis* is 78 (95% CI 60 to 97) cases per 100 animals at risk. The true prevalence is much greater than the apparent prevalence because the diagnostic sensitivity of the test is relatively low.
 
 Now consider a different herd. A total of 125 animals are tested using the new PCR and this time only 5 animals return a positive test result. What is the apparent prevalence and true prevalence of *C. bovis* in this herd?
 
@@ -304,7 +306,7 @@ epi.prev(pos = 10, tested = 125, se = 0.95, sp = 0.80,
    units = 100, conf.level = 0.95)
 ```
 
-The true prevalence of *C. bovis* cannot be calculated using the Rogan Gladen formula [@rogan_gladen:1978] because the apparent prevalence (0.04) is less than than (1 - diagnostic test specificity). The `epi.prev` function issues a warning to alert you to this fact. Use `tp.method = "simplified.bayes"` to estimate true prevalence using a simplied Bayesian approach [@kopacka_fuchs:2026]:
+The true prevalence of *C. bovis* cannot be calculated using the Rogan Gladen formula [@rogan_gladen:1978] because the apparent prevalence (0.04) is less than than (1 - diagnostic test specificity). The `epi.prev` function issues a warning to alert you to this fact. To circumvent this problem use `tp.method = "simplified.bayes"` to estimate true prevalence using a simplied Bayesian approach [@kopacka_fuchs:2026]:
 
 ```{r, message = FALSE}
 
@@ -312,7 +314,7 @@ epi.prev(pos = 6, tested = 125, se = 0.95, sp = 0.95,
    method = "wilson", tp.method = "simplified.bayes", 
    bayes.variant = "mode.hpd", units = 100, conf.level = 0.95)$tp
 ```   
-The true prevalence of *C. bovis* is estimated to be 0 (95% CI 0 to 5.5) cases per 100 cows at risk. This estimate can be improved using a full Bayesian approach. See @messam_et_al:2008 for a concise introduction to analytical methods.
+The true prevalence of *C. bovis* is estimated to be 0 (95% CI 0 to 5.5) cases per 100 cows at risk. This estimate can be improved further using a full Bayesian approach. See @messam_et_al:2008 for a concise introduction to analytical methods.
 
 ## Estimate the number of false positive and false negative test results
 
@@ -362,12 +364,11 @@ As well as carrying out an additional round of testing on this cow the herd mana
 Assuming the diagnostic sensitivity and specificity of the Johne's serum IDEXX ELISA is 0.514 and 0.993, respectively, what is the probability that you will detect Johne's disease in this herd if (say) 120 animals are tested, the design prevalence is 0.05 and you use *k* = 1 reactor to declare the herd positive?
 
 ```{r, message = FALSE}
-rsu.sssep.rsfreecalc(N = 584, pstar = 0.05, mse.p = 0.95, msp.p = 0.95, 
-   se.u = 0.514, sp.u = 0.993, method = "hypergeometric", 
-   max.ss = 32000)$summary
+rsu.sep.rsfreecalc(N = 584, n = 120, c = 1, pstar = 0.05, se.u = 0.514, sp.u = 0.993)
+   
 ```
 
-If a random sample of 306 cows is taken from a herd of 584 and $\geq$ 5 reactors are found the probability that the herd is Johne's disease positive at a prevalence of 5% is 0.0496.
+If a random sample of 120 animals is taken from a herd of 584 and a positive test result is defined as one or more individuals returning a positive test, the probability of detecting disease if the population is diseased at a prevalence of 0.05 is 0.98.
 
 Your herd manager elects to sample and test every cow in the herd using the serum IDEXX ELISA. In total 584 cows are tested with 11 returning a positive result. What is the probability of there being 11 reactors in a population where the prevalence of Johne's is 5% or less?
 
@@ -400,7 +401,7 @@ To confirm your country's disease freedom status you intend to use a test applie
 rsu.sssep.rspool(k = 5, pstar = 0.01, pse = 0.90, psp = 0.95, se.p = 0.95)
 ```
 
-A total of 32 pools (each comprised a samples from 5 herds) need to be tested. 
+A total of 32 pools (each comprised of samples from 5 herds) need to be tested. 
 
 If you decide to collect 60 pools, each comprised of samples from five herds what is the sensitivity of disease detection assuming a design prevalence of 0.01 and the sensitivity and specificity of the pooled test equals 1.0? 
 
@@ -420,7 +421,7 @@ If the sensitivity of the pooled test equals 0.90 the population-level sensitivi
 rsu.sep.rspool(r = 70, k = 5, pstar = 0.01, pse = 0.90, psp = 1)
 ```
 
-Testing 70 pools, each comprised of samples from 5 herds returns a population-level sensitivity of disease detection of 0.95.
+Testing 70 pools, each comprised of samples from 5 herds returns a population-level sensitivity of disease detection of 0.96.
 
 ## 	Compute the post-test probability of disease given characteristics of a diagnostic test
 
@@ -456,6 +457,6 @@ epi.nomogram(pretest.ppos = 0.001, se = c(0.9750,0.9426,0.9918),
    nsim = 999)
 ```
 
-If the pre-test probability of being outcome positive is 0.001 and the test is positive, the post-test probability of being outcome positive is 0.02 (95% CrI 0.0059 to 0.05). Again, for this scenario you'd be wise to carry out additional testing before starting treatment.
+If the pre-test probability of being outcome positive is 0.001 and the test is positive, the post-test probability of being outcome positive is 0.02 (95% CrI 0.0062 to 0.05). Again, for this scenario you'd be wise to carry out additional testing before starting treatment.
 
 ## References

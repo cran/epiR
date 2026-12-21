@@ -1,6 +1,6 @@
 Package: epiR
-Version: 3.0.2
-Date: 2026-12-02
+Version: 3.0.3
+Date: 2026-12-20
 Title: Tools for the Analysis of Epidemiological Data
 Authors@R: c(person(given = "Mark", family = "Stevenson", role = c("aut", "cre"), email = "mark.stevenson1@unimelb.edu.au", comment = c(ORCID = "0000-0003-1890-9784")),
    person(given = "Evan", family = "Sergeant", role = "aut", email = "evansergeant@gmail.com"),
@@ -38,7 +38,7 @@ Suggests: MASS (>= 3.1-20), dplyr, foreign, ggplot2, knitr, rmarkdown,
 VignetteBuilder: knitr
 Encoding: UTF-8
 License: GPL (>= 2)
-Packaged: 2026-12-02 09:44:31 UTC; mstev
+Packaged: 2026-12-19 21:47:31 UTC; mstev
 RoxygenNote: 7.1.0
 NeedsCompilation: no
 Author: Mark Stevenson [aut, cre] (ORCID:
@@ -68,4 +68,4 @@ Author: Mark Stevenson [aut, cre] (ORCID:
   Aniko Szabo [ctb],
   Ahmad Rabiee [ctb]
 Repository: CRAN
-Date/Publication: 2026-12-03 03:50:02 UTC
+Date/Publication: 2026-12-21 05:20:02 UTC
